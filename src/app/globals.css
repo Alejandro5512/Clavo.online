@@ -1,0 +1,502 @@
+@import "tailwindcss";
+
+/* Farben und Schriften der Website. Werte stammen aus dem Clavo-Design (Tinte, Messing, Papier). */
+@theme {
+  /* Grundschrift (Systemschrift). Auf den Website-Seiten gelten Bricolage Grotesque und Figtree, siehe [data-website]. */
+  --font-sans: -apple-system, BlinkMacSystemFont, Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, Inter, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* „Heute“ (21.11.2026): Dringend-Kasten – hell; dunkel siehe unten */
+  --color-urgent-bg: #fff4f3;
+  --color-urgent-line: #f3c2bd;
+  --color-urgent-text: #b3261e;
+  --color-urgent-dot: #ff453a;
+
+  /* --- Grundflächen und Text -------------------------------------------- */
+  --color-page: #f6f5f2; /* Inhaltsbereich: warmes, sehr helles Grau (draußen gut lesbar) */
+  --color-surface: #ffffff; /* Karten */
+  --color-surface-muted: #faf9f6; /* Kopfzeilen von Karten, Faktenkarten */
+  --color-line: #e2ded5; /* Kartenränder */
+  --color-line-soft: #ece9e2; /* Trennlinien in Listen */
+  --color-ink: #15171c; /* Haupttext = Tintenschwarz (17,9:1 auf Weiß) */
+  --color-ink-muted: #5a5e66; /* Nebentext (6,5:1 auf Weiß, 6,0:1 auf der Seite) */
+  --color-field: #8a8d94; /* Rahmen von Eingabefeldern und Ringen (≥ 3:1) */
+
+  /* --- Bedienfarbe (Links, Auswahl, Fokus): Tinten-Stufen, keine Statusfarbe.
+   *     Weiße Schrift auf brand-600/700/800 ≥ 13:1, Tinte auf brand-50 ≥ 15:1. */
+  --color-brand-50: #f5f1e8;
+  --color-brand-100: #ebe6da;
+  --color-brand-200: #d9d4c7;
+  --color-brand-500: #4a4e57;
+  --color-brand-600: #2a2d35;
+  --color-brand-700: #15171c;
+  --color-brand-800: #0b0c0f;
+
+  /* --- Hauptknopf: Messing-Fläche mit Tinte-Schrift (nie weiße Schrift, nie Messing als Text).
+   *     Tinte auf Messing 6,2:1 · hover 7,1:1 · gedrückt 4,9:1 */
+  --color-primary: #b8914f;
+  --color-primary-hover: #c39d5e;
+  --color-primary-pressed: #a3804a;
+  --color-on-primary: #15171c;
+
+  /* --- Seitenleiste (Tinte) ---------------------------------------------- */
+  --color-sidebar: #15171c;
+  --color-sidebar-hover: #23262d;
+  --color-sidebar-active: #2f333b;
+  --color-sidebar-fg: #ecebe6;
+  --color-sidebar-muted: #a9acb3;
+  --color-sidebar-accent: #c9a45c; /* Fokusrahmen und Markierung des aktiven Punkts (Messing auf Tinte 7,9:1) */
+  --color-sidebar-border: #2a2d35;
+
+  /* =====================================================================
+   * A) BEREICHSFARBEN
+   *    strong  = Text, Zahlen, Akzentstreifen auf Weiß
+   *    soft    = Hintergrund von Icon-Kacheln
+   *    on-dark = Icons in der dunklen Seitenleiste
+   * ===================================================================== */
+  --color-area-violet: #6d28d9;
+  --color-area-violet-soft: #f1ebfe;
+  --color-area-violet-on-dark: #c4b5fd;
+
+  --color-area-indigo: #4338ca;
+  --color-area-indigo-soft: #e8eafd;
+  --color-area-indigo-on-dark: #a5b4fc;
+
+  --color-area-cyan: #0e7490;
+  --color-area-cyan-soft: #dcf3f8;
+  --color-area-cyan-on-dark: #67e8f9;
+
+  --color-area-slate: #475569;
+  --color-area-slate-soft: #e8edf3;
+  --color-area-slate-on-dark: #cbd5e1;
+
+  --color-area-rose: #a21caf;
+  --color-area-rose-soft: #fae8fc;
+  --color-area-rose-on-dark: #f0abfc;
+
+  /* =====================================================================
+   * B) STATUSFARBEN – fünf Stufen
+   * ===================================================================== */
+  /* 1. Kritisch (überfällig, Fehler): kräftiges Rot, gefüllt, weiße Schrift */
+  --color-status-critical-solid: #b42318;
+  --color-status-critical-on-solid: #ffffff;
+  --color-status-critical-fg: #991b1b; /* Text in hellen Hinweisboxen */
+  --color-status-critical-bg: #fdecec;
+
+  /* 2. Aktion nötig (Betrieb sollte bald handeln): reines Orange, getönt mit Rand */
+  --color-status-action-fg: #9a4a00;
+  --color-status-action-bg: #fff3e8;
+  --color-status-action-border: #d26a0a;
+
+  /* 3. Wartet (auf Kunden, offener Vorschlag): neutrales Grau, nur Rand – keine Warnung */
+  --color-status-waiting-fg: #374151;
+  --color-status-waiting-border: #6b7280;
+
+  /* 4. Erledigt (bestätigt, bezahlt): Grün, getönt */
+  --color-status-done-fg: #166534;
+  --color-status-done-bg: #e3f5e9;
+  --color-status-done-border: #16a34a;
+
+  /* Information: Blau, getönt */
+  --color-status-info-fg: #1e40af;
+  --color-status-info-bg: #e8f0fe;
+  --color-status-info-border: #2563eb;
+
+  /* --- Demomodus (Systemhinweis, muss immer gut sichtbar sein) ---------- */
+  --color-demo-bg: #fef3c7;
+  --color-demo-fg: #422006;
+  --color-demo-border: #d99a0b;
+  --color-demo-icon: #92400e;
+  --color-demo-badge-bg: #fde68a;
+  --color-demo-badge-fg: #713f12;
+  --color-demo-badge-ring: #d99a0b;
+
+  /* --- C) MITARBEITERFARBEN (--color-person-*) ----------------------------
+   * Kennzeichnen eine Person in der Plantafel (Punkt/Kürzel, Rand der Zeile).
+   * Bewusst gedämpft (geringe Sättigung), damit sie weder mit Statusfarben
+   * (Rot, Orange, Grün, Blau, Grau-Rand) noch mit Bereichsfarben verwechselt
+   * werden. Nie alleiniges Signal: der Name steht immer dabei.
+   */
+  --color-person-stein: #6b635c;
+  --color-person-sand: #7d6c55;
+  --color-person-oliv: #646a4b;
+  --color-person-moos: #4f6355;
+  --color-person-graphit: #3f4246;
+  --color-person-pflaume: #6e5a6b;
+
+  /* --- D) AUFGABENFARBEN (--color-task-*) ---------------------------------
+   * Kennzeichnen in der einfachen Ansicht die ART einer Aufgabe (Symbol links
+   * auf der Karte + schmale Beschriftung). NIE Rot, Orange oder Grün – das
+   * sind Statusfarben. Der Status steht weiter als Pille mit Icon und Text.
+   * Anfragen Violett, Einsätze/Termine Türkis, Geld Magenta, Kunden Braun.
+   * -soft = heller Hintergrund des Symbols, -on-dark = auf dunklem Grund.
+   * Kontraste: Text ≥ 4,5:1. */
+  --color-task-anfrage: #6d28d9;
+  --color-task-anfrage-soft: #f1ebfe;
+  --color-task-anfrage-on-dark: #c4b5fd;
+  --color-task-einsatz: #0e7490;
+  --color-task-einsatz-soft: #dcf3f8;
+  --color-task-einsatz-on-dark: #67e8f9;
+  --color-task-geld: #a3137e;
+  --color-task-geld-soft: #fbe7f4;
+  --color-task-geld-on-dark: #f9a8d4;
+  --color-task-kunde: #6b4c3b;
+  --color-task-kunde-soft: #f3ece7;
+  --color-task-kunde-on-dark: #d6bfae;
+}
+
+@theme {
+  /* Werkstatt (dunkle Flächen) */
+  --color-web-werkstatt: #15171c; /* = Tinte */
+  --color-web-werkstatt-hoch: #1f2127; /* erhabene Fläche auf der Werkstatt */
+  --color-web-werkstatt-linie: #34373f;
+  --color-web-werkstatt-text: #ecebe6; /* 15,6:1 auf Werkstatt */
+  --color-web-werkstatt-leise: #a9acb3; /* 8,0:1 auf Werkstatt */
+  /* Papier (angepinnte Karten) */
+  --color-web-papier: #f3eee3;
+  --color-web-papier-kante: #e3dccb;
+  --color-web-papier-text: #15171c; /* 15,6:1 auf Papier */
+  --color-web-papier-leise: #575b63; /* 6,0:1 auf Papier */
+  /* Wand (helle Abschnitte, auf der die Zettel hängen) */
+  --color-web-wand: #e7e0d2;
+  /* Messing (Nagel, Faden, Hauptknopf – Schmuck, nie Text auf Papier) */
+  --color-web-messing: #b8914f; /* = Hauptknopf */
+  --color-web-messing-hell: #e3c78f; /* Glanzlicht des Nagelkopfs */
+  --color-web-messing-tief: #7a5a2a; /* Schattenseite des Nagelkopfs */
+}
+
+/* Feste Darstellung: die Website sieht immer gleich aus, auch wenn das Handy auf dunkel steht */
+[data-website] {
+  color-scheme: light;
+  --color-page: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #faf9f6;
+  --color-line: #e2ded5;
+  --color-line-soft: #ece9e2;
+  --color-ink: #15171c;
+  --color-ink-muted: #5a5e66;
+  --color-field: #8a8d94;
+  --color-brand-50: #f5f1e8;
+  --color-brand-100: #ebe6da;
+  --color-brand-200: #d9d4c7;
+  --color-brand-500: #4a4e57;
+  --color-brand-600: #2a2d35;
+  --color-brand-700: #15171c;
+  --color-brand-800: #0b0c0f;
+  /* Status-, Hinweis-, Bereichs- und Aufgabenfarben ebenfalls hell (sonst wären z. B. Info-Kästen im Dunkelmodus unlesbar) */
+  --color-urgent-bg: #fff4f3;
+  --color-urgent-line: #f3c2bd;
+  --color-urgent-text: #b3261e;
+  --color-status-critical-fg: #991b1b;
+  --color-status-critical-bg: #fdecec;
+  --color-status-action-fg: #9a4a00;
+  --color-status-action-bg: #fff3e8;
+  --color-status-action-border: #d26a0a;
+  --color-status-waiting-fg: #374151;
+  --color-status-waiting-border: #6b7280;
+  --color-status-done-fg: #166534;
+  --color-status-done-bg: #e3f5e9;
+  --color-status-done-border: #16a34a;
+  --color-status-info-fg: #1e40af;
+  --color-status-info-bg: #e8f0fe;
+  --color-status-info-border: #2563eb;
+  --color-demo-bg: #fef3c7;
+  --color-demo-fg: #422006;
+  --color-demo-border: #d99a0b;
+  --color-demo-icon: #92400e;
+  --color-demo-badge-bg: #fde68a;
+  --color-demo-badge-fg: #713f12;
+  --color-demo-badge-ring: #d99a0b;
+  --color-area-violet: #6d28d9;
+  --color-area-violet-soft: #f1ebfe;
+  --color-area-indigo: #4338ca;
+  --color-area-indigo-soft: #e8eafd;
+  --color-area-cyan: #0e7490;
+  --color-area-cyan-soft: #dcf3f8;
+  --color-area-slate: #475569;
+  --color-area-slate-soft: #e8edf3;
+  --color-area-rose: #a21caf;
+  --color-area-rose-soft: #fae8fc;
+  --color-task-anfrage: #6d28d9;
+  --color-task-anfrage-soft: #f1ebfe;
+  --color-task-einsatz: #0e7490;
+  --color-task-einsatz-soft: #dcf3f8;
+  --color-task-geld: #a3137e;
+  --color-task-geld-soft: #fbe7f4;
+  --color-task-kunde: #6b4c3b;
+  --color-task-kunde-soft: #f3ece7;
+  --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Werkstatt-Fläche: Tinte mit leichtem Lichtschein von oben */
+.web-werkstatt {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgb(184 145 79 / 0.12), transparent 60%),
+    var(--color-web-werkstatt);
+  color: var(--color-web-werkstatt-text);
+}
+
+/* Angepinnte Papierkarte (Lage – relative oder absolute – setzt der Baustein als Tailwind-Klasse) */
+.web-pinnkarte {
+  border-radius: 0.375rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.55), transparent 40%),
+    var(--color-web-papier);
+  color: var(--color-web-papier-text);
+  box-shadow:
+    0 1px 0 var(--color-web-papier-kante),
+    0 2px 4px rgb(21 23 28 / 0.12),
+    0 18px 30px -14px rgb(21 23 28 / 0.45);
+  transform: rotate(var(--neigung, 0deg));
+  transform-origin: 50% 0.5rem;
+}
+.web-pinnkarte > [data-nagel] {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  translate: -50% 0;
+  filter: drop-shadow(0 3px 2px rgb(21 23 28 / 0.35));
+}
+
+/* Messing-Faden: Linie mit leichtem Glanz; pathLength=1 erlaubt später das Zeichnen */
+.web-faden path {
+  fill: none;
+  stroke: var(--color-web-messing);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Nur mit Maus/Trackpad: Karte richtet sich beim Überfahren auf. Tippen braucht das nicht. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .web-pinnkarte {
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 260ms ease;
+  }
+  .web-pinnkarte[data-beweglich]:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow:
+      0 1px 0 var(--color-web-papier-kante),
+      0 4px 8px rgb(21 23 28 / 0.14),
+      0 26px 40px -16px rgb(21 23 28 / 0.5);
+  }
+}
+
+/* --- Schritt 1: Hero ------------------------------------------------------ */
+/* Werkstatt-Lochwand: feine Löcher, zur Mitte hin ausgeblendet */
+.web-lochwand::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.4px, transparent 1.6px);
+  background-size: 22px 22px;
+  content: "";
+  mask-image: radial-gradient(ellipse 90% 70% at 70% 45%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+/* Startseiten-Intro (src/components/website/intro.tsx): Video mit Schwarz als Grund
+   liegt mit mix-blend-mode: screen direkt über der Seite – kein schwarzer Kasten, keine eigene
+   Fläche, keine Scroll-Sperre; Klicks gehen durch. Der Rahmen bildet keine eigene Stapel-Ebene. */
+.intro-video {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-ebene {
+    display: none !important;
+  }
+}
+
+/* Messing-Strich unter einem Wort (Schmuck, die Schrift bleibt hell) */
+.web-unterstrich {
+  background-image: linear-gradient(var(--color-web-messing), var(--color-web-messing));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.09em;
+  padding-bottom: 0.04em;
+}
+.web-knopf {
+  box-shadow: 0 10px 28px -10px rgb(184 145 79 / 0.55);
+}
+
+/* Bewegung nur, wenn erlaubt – sonst ist alles sofort fertig sichtbar */
+@media (prefers-reduced-motion: no-preference) {
+  .web-auftritt {
+    animation: web-auftritt 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .web-anpinnen {
+    animation: web-anpinnen 900ms cubic-bezier(0.34, 1.4, 0.5, 1) both;
+    animation-delay: 380ms;
+  }
+  .web-anpinnen > [data-nagel] {
+    animation: web-nagel 420ms cubic-bezier(0.34, 1.6, 0.5, 1) both;
+    animation-delay: inherit;
+  }
+  .web-knopf {
+    transition: translate 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+  .web-knopf:active {
+    translate: 0 1px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .web-knopf:hover {
+    translate: 0 -2px;
+    box-shadow: 0 16px 34px -12px rgb(184 145 79 / 0.7);
+  }
+}
+@keyframes web-auftritt {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes web-anpinnen {
+  from {
+    opacity: 0;
+    translate: 0 -28px;
+    scale: 1.04;
+  }
+}
+@keyframes web-nagel {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* --- Überarbeitung 30.11.2026: abwechslungsreiche Elemente ------------------ */
+/* Nachgebautes Handy: dunkler Rahmen mit feiner Kante und weichem Schatten */
+.web-handy {
+  background: linear-gradient(150deg, #2a2d35, #0b0c0f 60%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 2px 6px rgb(0 0 0 / 0.3),
+    0 40px 70px -30px rgb(0 0 0 / 0.75);
+}
+/* Papierzettel ohne Nadel (Rechnung im Hero und in den Funktionen) */
+.web-zettel {
+  border-radius: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.6), transparent 50%),
+    var(--color-web-papier);
+  color: var(--color-web-papier-text);
+  box-shadow:
+    0 1px 0 var(--color-web-papier-kante),
+    0 20px 40px -18px rgb(0 0 0 / 0.55);
+}
+/* Stempel „Bezahlt“: Tinte, doppelter Rand, leicht schräg (Schmuck – der Text daneben sagt es auch) */
+.web-stempel {
+  display: inline-block;
+  border: 3px double var(--color-web-papier-text);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.9rem;
+  color: var(--color-web-papier-text);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+/* Laufendes Branchen-Band: steht still und bricht um, wenn Bewegung reduziert ist */
+.web-band {
+  overflow: hidden;
+  margin-inline: -2rem;
+}
+.web-band-spur {
+  display: flex;
+  width: max-content;
+}
+.web-band-reihe {
+  display: flex;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+.web-band-reihe[aria-hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .web-band-reihe[aria-hidden] {
+    display: flex;
+  }
+  .web-band-spur {
+    animation: web-band 38s linear infinite;
+  }
+  .web-handy-rein {
+    animation: web-handy-rein 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both;
+  }
+  @supports (animation-timeline: view()) {
+    .web-kachel-rein {
+      animation: web-kachel-rein linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+  .web-knopf-dunkel {
+    transition: translate 180ms ease, box-shadow 180ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-band-spur {
+    width: auto;
+    padding-inline: 2rem;
+  }
+  .web-band-reihe {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .web-knopf-dunkel:hover {
+    translate: 0 -2px;
+    box-shadow: 0 16px 30px -14px rgb(0 0 0 / 0.6);
+  }
+}
+@keyframes web-band {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes web-handy-rein {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+}
+@keyframes web-kachel-rein {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-page text-ink antialiased;
+}
+
+/* Deutlich sichtbarer Fokusrahmen für Tastaturbedienung */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  @apply outline-2 outline-offset-2 outline-brand-600;
+}
+
