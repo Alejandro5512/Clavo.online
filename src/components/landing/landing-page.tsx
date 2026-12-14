@@ -1,17 +1,22 @@
-import { WebsiteHero } from "@/components/website/hero";
-import { Stationen } from "@/components/website/stationen";
-import { Funktionen } from "@/components/website/funktionen";
-import { FuerWen } from "@/components/website/fuer-wen";
+import { Ablauf } from "@/components/website/ablauf";
 import { Abschluss } from "@/components/website/abschluss";
-import { HandyAbschnitt } from "@/components/website/handy-abschnitt";
-import { Fusszeile } from "@/components/website/fusszeile";
+import { AppSchau } from "@/components/website/app-schau";
+import { Bereiche } from "@/components/website/bereiche";
 import { EINLADUNG_WEITER_SCRIPT } from "@/components/website/einladung-weiter";
+import { Faq } from "@/components/website/faq";
+import { FuerWen } from "@/components/website/fuer-wen";
+import { Fusszeile } from "@/components/website/fusszeile";
+import { WebsiteHero } from "@/components/website/hero";
 import { StartIntro } from "@/components/website/intro";
 import { INTRO_SCRIPT } from "@/components/website/intro-script";
+import { Navigation } from "@/components/website/navigation";
+import { Problem } from "@/components/website/problem";
+import { Vertrauen } from "@/components/website/vertrauen";
 
 /**
- * Öffentliche Startseite im Design „Die Pinnwand“ (Bausteine in src/components/website/).
- * Ansprache „du“ (Betriebe). Messing-Hauptknopf = „Jetzt ausprobieren“; Beta-Platz per E-Mail.
+ * Öffentliche Startseite (Redesign 14.12.2026, Bausteine in src/components/website/).
+ * Reihenfolge: Hero · Problem · Funktionen · So funktioniert’s · App-Schau · Für wen · Vertrauen · FAQ · Abschluss.
+ * Ansprache „du“ (Betriebe). Messing-Hauptknopf = Ausprobieren; Beta-Platz per E-Mail.
  */
 export function LandingPage() {
   return (
@@ -21,23 +26,18 @@ export function LandingPage() {
       {/* Intro beim ersten Besuch – Skript entscheidet vor dem ersten Zeichnen, Ebene liegt über allem */}
       <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       <StartIntro />
-      {/* Kopf und Hero */}
-      <WebsiteHero />
+      {/* Navigation (bleibt oben stehen) */}
+      <Navigation />
 
       <main>
-        {/* Messing-Faden über die vier Stationen */}
-        <Stationen />
-
-        {/* Für wen – Branchen als Etiketten */}
+        <WebsiteHero />
+        <Problem />
+        <Bereiche />
+        <Ablauf />
+        <AppSchau />
         <FuerWen />
-
-        {/* Funktionen als Kacheln */}
-        <Funktionen />
-
-        {/* Gebaut fürs Handy: zwei Handys (hell und dunkel) und die Bedienprinzipien */}
-        <HandyAbschnitt />
-
-        {/* So geht's los + Abschluss */}
+        <Vertrauen />
+        <Faq />
         <Abschluss />
       </main>
 

@@ -238,53 +238,6 @@
   color: var(--color-web-werkstatt-text);
 }
 
-/* Angepinnte Papierkarte (Lage – relative oder absolute – setzt der Baustein als Tailwind-Klasse) */
-.web-pinnkarte {
-  border-radius: 0.375rem;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.55), transparent 40%),
-    var(--color-web-papier);
-  color: var(--color-web-papier-text);
-  box-shadow:
-    0 1px 0 var(--color-web-papier-kante),
-    0 2px 4px rgb(21 23 28 / 0.12),
-    0 18px 30px -14px rgb(21 23 28 / 0.45);
-  transform: rotate(var(--neigung, 0deg));
-  transform-origin: 50% 0.5rem;
-}
-.web-pinnkarte > [data-nagel] {
-  position: absolute;
-  top: -0.55rem;
-  left: 50%;
-  translate: -50% 0;
-  filter: drop-shadow(0 3px 2px rgb(21 23 28 / 0.35));
-}
-
-/* Messing-Faden: Linie mit leichtem Glanz; pathLength=1 erlaubt später das Zeichnen */
-.web-faden path {
-  fill: none;
-  stroke: var(--color-web-messing);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-/* Nur mit Maus/Trackpad: Karte richtet sich beim Überfahren auf. Tippen braucht das nicht. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .web-pinnkarte {
-    transition:
-      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 260ms ease;
-  }
-  .web-pinnkarte[data-beweglich]:hover {
-    transform: rotate(0deg) translateY(-3px);
-    box-shadow:
-      0 1px 0 var(--color-web-papier-kante),
-      0 4px 8px rgb(21 23 28 / 0.14),
-      0 26px 40px -16px rgb(21 23 28 / 0.5);
-  }
-}
-
-/* --- Schritt 1: Hero ------------------------------------------------------ */
 /* Werkstatt-Lochwand: feine Löcher, zur Mitte hin ausgeblendet */
 .web-lochwand::before {
   position: absolute;
@@ -314,17 +267,97 @@
     display: none !important;
   }
 }
-
-/* Messing-Strich unter einem Wort (Schmuck, die Schrift bleibt hell) */
-.web-unterstrich {
-  background-image: linear-gradient(var(--color-web-messing), var(--color-web-messing));
-  background-repeat: no-repeat;
-  background-position: 0 92%;
-  background-size: 100% 0.09em;
-  padding-bottom: 0.04em;
+/* Intro (Überarbeitung 14.12.2026): Erst nur Schwarz – das setzt schon das Skript vor dem ersten
+   Zeichnen (<html data-intro>), also kein Aufblitzen der Seite. Das Video mischt sich per „screen“
+   mit dem Schwarz. Fliegt das Logo nach oben links, wird das Schwarz durchsichtig und die Seite
+   gleitet herein (<html data-intro-rein>). Klicks gehen weiter durch; Tippen beendet das Intro sofort. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro] [data-startseite]::before {
+    position: fixed;
+    z-index: 99;
+    inset: 0;
+    background: #000;
+    content: "";
+    pointer-events: none;
+  }
+  html[data-intro] [data-startseite] main {
+    opacity: 0;
+  }
+  html[data-intro-rein] [data-startseite]::before {
+    animation: intro-schwarz-weg 650ms ease-out forwards;
+  }
+  html[data-intro-rein] [data-startseite] main {
+    animation: intro-seite-rein 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms both;
+  }
+  html[data-intro-rein] [data-startseite] > header {
+    animation: intro-kopf-rein 600ms ease-out both;
+  }
 }
+/* Ersatz, wenn das Handy das Video nicht abspielt: Ring zeichnet sich, Punkt springt hinein */
+.intro-ersatz {
+  position: fixed;
+  z-index: 100;
+  top: 50%;
+  left: 50%;
+  width: min(56vw, 18rem);
+  margin: calc(min(56vw, 18rem) / -2) 0 0 calc(min(56vw, 18rem) / -2);
+  filter: drop-shadow(0 0 28px rgb(184 145 79 / 0.45));
+  pointer-events: none;
+}
+.intro-ersatz-ring {
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: 16px 16px;
+  animation: intro-ring 900ms cubic-bezier(0.6, 0, 0.3, 1) 100ms forwards;
+}
+.intro-ersatz-punkt {
+  transform: scale(0);
+  transform-origin: 16px 16px;
+  animation: intro-punkt 450ms cubic-bezier(0.34, 1.6, 0.5, 1) 850ms forwards;
+}
+@keyframes intro-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-punkt {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes intro-schwarz-weg {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-seite-rein {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes intro-kopf-rein {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Messing-Hauptknopf mit weichem Schein */
 .web-knopf {
   box-shadow: 0 10px 28px -10px rgb(184 145 79 / 0.55);
+}
+
+/* Nachgebautes Handy: dunkler Rahmen mit feiner Kante und weichem Schatten */
+.web-handy {
+  background: linear-gradient(150deg, #2a2d35, #0b0c0f 60%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 2px 6px rgb(0 0 0 / 0.3),
+    0 40px 70px -30px rgb(0 0 0 / 0.75);
 }
 
 /* Bewegung nur, wenn erlaubt – sonst ist alles sofort fertig sichtbar */
@@ -332,19 +365,22 @@
   .web-auftritt {
     animation: web-auftritt 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .web-anpinnen {
-    animation: web-anpinnen 900ms cubic-bezier(0.34, 1.4, 0.5, 1) both;
-    animation-delay: 380ms;
-  }
-  .web-anpinnen > [data-nagel] {
-    animation: web-nagel 420ms cubic-bezier(0.34, 1.6, 0.5, 1) both;
-    animation-delay: inherit;
+  .web-handy-rein {
+    animation: web-handy-rein 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both;
   }
   .web-knopf {
     transition: translate 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
   }
   .web-knopf:active {
     translate: 0 1px;
+  }
+  /* Beim Hineinscrollen sanft einblenden – nur in Browsern, die das ohne Skript können */
+  @supports (animation-timeline: view()) {
+    .web-rein {
+      animation: web-rein linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -359,136 +395,41 @@
     translate: 0 14px;
   }
 }
-@keyframes web-anpinnen {
-  from {
-    opacity: 0;
-    translate: 0 -28px;
-    scale: 1.04;
-  }
-}
-@keyframes web-nagel {
-  0% {
-    opacity: 0;
-    scale: 1.8;
-  }
-  100% {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-/* --- Überarbeitung 30.11.2026: abwechslungsreiche Elemente ------------------ */
-/* Nachgebautes Handy: dunkler Rahmen mit feiner Kante und weichem Schatten */
-.web-handy {
-  background: linear-gradient(150deg, #2a2d35, #0b0c0f 60%);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    0 2px 6px rgb(0 0 0 / 0.3),
-    0 40px 70px -30px rgb(0 0 0 / 0.75);
-}
-/* Papierzettel ohne Nadel (Rechnung im Hero und in den Funktionen) */
-.web-zettel {
-  border-radius: 0.5rem;
-  padding: 1.1rem 1.2rem;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.6), transparent 50%),
-    var(--color-web-papier);
-  color: var(--color-web-papier-text);
-  box-shadow:
-    0 1px 0 var(--color-web-papier-kante),
-    0 20px 40px -18px rgb(0 0 0 / 0.55);
-}
-/* Stempel „Bezahlt“: Tinte, doppelter Rand, leicht schräg (Schmuck – der Text daneben sagt es auch) */
-.web-stempel {
-  display: inline-block;
-  border: 3px double var(--color-web-papier-text);
-  border-radius: 0.5rem;
-  padding: 0.25rem 0.9rem;
-  color: var(--color-web-papier-text);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  rotate: -8deg;
-}
-/* Laufendes Branchen-Band: steht still und bricht um, wenn Bewegung reduziert ist */
-.web-band {
-  overflow: hidden;
-  margin-inline: -2rem;
-}
-.web-band-spur {
-  display: flex;
-  width: max-content;
-}
-.web-band-reihe {
-  display: flex;
-  gap: 1.5rem;
-  padding-right: 1.5rem;
-}
-.web-band-reihe[aria-hidden] {
-  display: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .web-band-reihe[aria-hidden] {
-    display: flex;
-  }
-  .web-band-spur {
-    animation: web-band 38s linear infinite;
-  }
-  .web-handy-rein {
-    animation: web-handy-rein 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both;
-  }
-  @supports (animation-timeline: view()) {
-    .web-kachel-rein {
-      animation: web-kachel-rein linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-  .web-knopf-dunkel {
-    transition: translate 180ms ease, box-shadow 180ms ease;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .web-band-spur {
-    width: auto;
-    padding-inline: 2rem;
-  }
-  .web-band-reihe {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 0.5rem;
-  }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .web-knopf-dunkel:hover {
-    translate: 0 -2px;
-    box-shadow: 0 16px 30px -14px rgb(0 0 0 / 0.6);
-  }
-}
-@keyframes web-band {
-  to {
-    translate: -50% 0;
-  }
-}
 @keyframes web-handy-rein {
   from {
     opacity: 0;
     translate: 0 60px;
   }
 }
-@keyframes web-kachel-rein {
+@keyframes web-rein {
   from {
     opacity: 0;
-    translate: 0 40px;
+    translate: 0 32px;
   }
 }
 
-
-
 html {
   -webkit-text-size-adjust: 100%;
+  /* Sprungmarken landen unter der festen Navigation (Höhe 4rem) statt dahinter */
+  scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Redesign 14.12.2026: 3D-Nagelkopf im Abschluss schwebt sanft */
+  .web-schweben {
+    animation: web-schweben 7s ease-in-out infinite;
+  }
+}
+@keyframes web-schweben {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-2deg);
+  }
 }
 
 body {

@@ -23,6 +23,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   assetPrefix: ASSET_PREFIX,
   poweredByHeader: false,
+  // Nur für den Testserver (npm run dev): Handy im selben WLAN darf die Seite samt JavaScript laden.
+  // Wirkt nicht auf die veröffentlichte Website.
+  allowedDevOrigins: ["192.168.178.149"],
   turbopack: {
     rules: {
       "*.css": {

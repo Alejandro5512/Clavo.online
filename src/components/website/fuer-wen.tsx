@@ -1,58 +1,50 @@
+import { Droplets, Hammer, House, KeyRound, LayoutGrid, Paintbrush, Plus, Sparkles, Trees, Truck, Zap } from "lucide-react";
+
 /**
- * Website – Für wen (Überarbeitung 30.11.2026): Branchen als laufendes Messing-Band statt Etiketten.
- * Texte unverändert (CLAUDE.md: in Werbetexten nie „klein“). Die Liste steht einmal für Screenreader im Text;
- * die zweite Hälfte des Bandes ist nur die Wiederholung für die Endlos-Bewegung (aria-hidden).
- * Bei „Bewegung reduzieren“ steht das Band still und bricht in Zeilen um.
+ * Website-Redesign (14.12.2026) – Abschnitt 6 „Für wen“ (Sprungmarke #fuer-wen):
+ * ruhiges Raster statt Laufband – jede Branche steht genau einmal da.
+ * Texte wie bisher (CLAUDE.md: in Werbetexten nie „klein“).
  */
 const BRANCHEN = [
-  "Maler",
-  "Elektriker",
-  "Sanitär und Heizung",
-  "Fliesenleger",
-  "Tischler und Schreiner",
-  "Dachdecker",
-  "Reinigung",
-  "Garten- und Landschaftspflege",
-  "Hausmeisterdienste",
-  "Umzug und Transport",
+  { name: "Maler", icon: Paintbrush },
+  { name: "Elektriker", icon: Zap },
+  { name: "Sanitär und Heizung", icon: Droplets },
+  { name: "Fliesenleger", icon: LayoutGrid },
+  { name: "Tischler und Schreiner", icon: Hammer },
+  { name: "Dachdecker", icon: House },
+  { name: "Reinigung", icon: Sparkles },
+  { name: "Garten- und Landschaftspflege", icon: Trees },
+  { name: "Hausmeisterdienste", icon: KeyRound },
+  { name: "Umzug und Transport", icon: Truck },
 ] as const;
-
-function Reihe({ versteckt = false }: { versteckt?: boolean }) {
-  return (
-    <ul className="web-band-reihe" aria-hidden={versteckt || undefined}>
-      {BRANCHEN.map((b) => (
-        <li key={b} className="flex items-center gap-6 whitespace-nowrap">
-          {b}
-          <span aria-hidden className="size-2.5 rounded-full border-2 border-on-primary" />
-        </li>
-      ))}
-      <li className="flex items-center gap-6 whitespace-nowrap">
-        und viele weitere
-        <span aria-hidden className="size-2.5 rounded-full border-2 border-on-primary" />
-      </li>
-    </ul>
-  );
-}
 
 export function FuerWen() {
   return (
-    <section className="overflow-x-clip bg-page" aria-labelledby="fuer-wen" data-fuer-wen>
-      <div className="mx-auto max-w-6xl px-4 pt-20 pb-10 sm:px-6 lg:pt-28 lg:pb-14">
-        <p className="text-sm font-semibold tracking-[0.14em] text-web-papier-leise uppercase">Für wen</p>
-        <h2 id="fuer-wen" className="mt-3 max-w-3xl font-display text-4xl leading-[0.98] font-extrabold tracking-[-0.03em] text-web-papier-text sm:text-5xl lg:text-6xl">
-          Für alle, die Dienstleistungen anbieten.
-        </h2>
-        <p className="mt-4 max-w-2xl text-lg text-web-papier-leise">
-          Für Handwerk und Dienstleister – ob du gerade anfängst, allein arbeitest oder ein Team führst.
-        </p>
-      </div>
-      <div className="web-band -rotate-[1.5deg] bg-primary py-4 font-display text-2xl font-extrabold text-on-primary sm:text-3xl lg:py-5 lg:text-4xl" data-branchen-band>
-        <div className="web-band-spur">
-          <Reihe />
-          <Reihe versteckt />
+    <section id="fuer-wen" className="bg-web-wand" aria-labelledby="fuer-wen-titel" data-fuer-wen>
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:py-28">
+        <div>
+          <p className="text-sm font-semibold tracking-[0.14em] text-web-papier-leise uppercase">Für wen?</p>
+          <h2 id="fuer-wen-titel" className="mt-3 font-display text-4xl leading-[0.98] font-extrabold tracking-[-0.03em] text-balance text-web-papier-text sm:text-5xl lg:text-6xl">
+            Für alle, die Dienstleistungen anbieten.
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-pretty text-web-papier-leise">
+            Für Handwerk und Dienstleister – ob du gerade anfängst, allein arbeitest oder ein Team führst. Das Anfrageformular passt sich deiner Branche an.
+          </p>
         </div>
+
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+          {BRANCHEN.map(({ name, icon: Icon }) => (
+            <li key={name} className="flex min-h-14 items-center gap-3 rounded-2xl bg-web-papier px-4 py-3 text-sm font-semibold text-web-papier-text ring-1 ring-web-papier-kante sm:text-base">
+              <Icon aria-hidden className="size-5 shrink-0 text-web-papier-leise" />
+              <span className="leading-tight">{name}</span>
+            </li>
+          ))}
+          <li className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-dashed border-web-papier-kante px-4 py-3 text-sm font-semibold text-web-papier-leise sm:text-base">
+            <Plus aria-hidden className="size-5 shrink-0" />
+            und viele weitere
+          </li>
+        </ul>
       </div>
-      <div className="h-16 lg:h-24" />
     </section>
   );
 }
