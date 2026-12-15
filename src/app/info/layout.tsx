@@ -5,6 +5,8 @@ import { AUSPROBIEREN_LINK } from "@/config/links";
 /**
  * Rahmen für alle Seiten unter /info/… : dunkler Kopf mit Logo, heller Inhalt, Fußzeile.
  * Neue Seite: Ordner src/app/info/_vorlage kopieren, umbenennen (z. B. info/fuer-friseure) – fertig.
+ * Breite und Abstände legt jede Seite selbst fest: Textseiten nehmen die schmale Spalte aus der Vorlage,
+ * Landingpages (z. B. /info/handwerkersoftware) Abschnitte über die volle Breite.
  */
 export default function InfoLayout({ children }: LayoutProps<"/info">) {
   return (
@@ -23,7 +25,7 @@ export default function InfoLayout({ children }: LayoutProps<"/info">) {
           </a>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 lg:py-16">{children}</main>
+      <main className="w-full flex-1">{children}</main>
       <Fusszeile />
     </div>
   );

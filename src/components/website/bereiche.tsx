@@ -37,7 +37,7 @@ function Punkt({ children, dunkel = false }: { children: ReactNode; dunkel?: boo
 
 /* ---------- Bilder ---------- */
 
-function AnfrageBild() {
+export function AnfrageBild() {
   return (
     <div aria-hidden className="relative mx-auto w-full max-w-md">
       <div className="rounded-2xl border border-line bg-surface p-5 text-ink shadow-[0_24px_50px_-28px_rgb(21_23_28/0.55)]">
@@ -75,7 +75,7 @@ function AnfrageBild() {
   );
 }
 
-function KalenderBild() {
+export function KalenderBild() {
   // Dezember 2026 beginnt an einem Dienstag: Feld 0 = Mo 30.11., Felder 1–31 = Dezember, danach Januar
   const tage = Array.from({ length: 35 }, (_, i) => i);
   const einsatz: Record<number, string> = { 14: "Küche", 16: "Kinderz." };
@@ -129,7 +129,7 @@ function KalenderBild() {
   );
 }
 
-function RechnungBild() {
+export function RechnungBild() {
   return (
     <div aria-hidden className="rounded-2xl border border-line bg-surface p-5 text-ink shadow-[0_24px_50px_-28px_rgb(21_23_28/0.45)]">
       <div className="flex items-center justify-between">
@@ -143,13 +143,13 @@ function RechnungBild() {
       <p className="mt-2 font-display text-xl font-extrabold">Küche streichen</p>
       <p className="text-sm text-ink-muted">Familie Musterfrau</p>
       <div className="mt-4 space-y-2 text-sm">
-        <p className="flex justify-between border-b border-dashed border-line pb-2">
+        <p className="flex justify-between gap-3 border-b border-dashed border-line pb-2">
           <span>Wand streichen · 38 m² × 12,00 €</span>
-          <span className="font-semibold">456,00 €</span>
+          <span className="font-semibold whitespace-nowrap">456,00 €</span>
         </p>
-        <p className="flex justify-between border-b border-dashed border-line pb-2">
+        <p className="flex justify-between gap-3 border-b border-dashed border-line pb-2">
           <span>Anfahrt · pauschal</span>
-          <span className="font-semibold">25,00 €</span>
+          <span className="font-semibold whitespace-nowrap">25,00 €</span>
         </p>
       </div>
       <div className="mt-4 rounded-xl bg-surface-muted p-4">
@@ -161,7 +161,7 @@ function RechnungBild() {
   );
 }
 
-function UebersichtBild() {
+export function UebersichtBild() {
   const herkunft = [
     ["Anfrage-Link", 9, 6],
     ["Telefon", 6, 3],
