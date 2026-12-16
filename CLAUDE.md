@@ -24,6 +24,9 @@ und könnte Anmeldungen von Nutzern auslesen. Deshalb:
 
 ## 3. Adressen (Multi-Zones)
 - Der Website gehören **nur** `/`, `/info/…` und `/clavo-website-static/…` (Dateien). Alles andere gehört der App.
+- **Seit 16.12.2026:** Die Startseite www.clavo.online ist ein eigenes Vercel-Projekt (nicht dieses Repo). Es leitet
+  `/info/…` und `/clavo-website-static/…` per Routing-Regel an dieses Projekt weiter (clavo-online.vercel.app).
+  Canonical der Infoseiten: `siteConfig.websiteUrl` (https://www.clavo.online). Links zur Startseite als `<a href="/">`, nicht `<Link>`.
 - **Tabu** (nie hier anlegen): `/anmelden`, `/registrieren`, `/passwort-…`, `/auth/…`, `/einrichtung/…`,
   `/willkommen`, `/beta/…`, `/ausprobieren`, `/impressum`, `/datenschutz`, `/nutzungsbedingungen`, `/avv`,
   `/anfrage/…`, `/einbetten/…`, `/dashboard` und alle anderen App-Seiten, `/api/…`, `/robots.txt`, `/sitemap.xml`.
@@ -49,12 +52,18 @@ und könnte Anmeldungen von Nutzern auslesen. Deshalb:
 - Oberfläche komplett Deutsch.
 
 ## 5. Design
-- Mobile zuerst: Seiten zuerst bei **390 px** Breite prüfen, Tippflächen mindestens **44 px**, nichts nur per Hover.
-- Look „Die Pinnwand“: dunkle Werkstatt-Flächen, warmes Papier, **Messing nur als Akzent und Hauptknopf, nie als Text**.
-  Farben nur aus `src/app/globals.css` (Töne `--color-web-*`).
-- Schriften: Bricolage Grotesque (Überschriften), Figtree (Text) – über `next/font`, keine weiteren.
-- Die Website sieht immer gleich aus (kein Dunkelmodus).
-- Bewegung nur per CSS; GSAP nur für den Messing-Faden und nur dynamisch geladen. Bei „Bewegung reduzieren“ alles aus.
+- Mobile zuerst: Seiten zuerst bei **375–390 px** Breite prüfen, Tippflächen mindestens **44 px**, nichts nur per Hover.
+- **Infoseiten `/info/…`: Design „Nacht“** (seit 16.12.2026, passend zu www.clavo.online): fast schwarzer Grund,
+  Elfenbein-Text, Messing als Akzent und Hauptknopf. Farben nur aus `src/app/globals.css` (Töne `--color-nacht-*`),
+  Bausteine aus `src/components/website/nacht/nacht.tsx` (Kopf, Fuß, Eyebrow, Badge, Knöpfe), Beispiel: `src/app/info/handwerkersoftware`.
+  - Messing als **Textfarbe nur** im Messing-Verlauf großer Überschriften (`.nacht-gold`) und in den Nummern der Eyebrows – nie im Fließtext.
+  - Schriften: Geist (Text und Überschriften), JetBrains Mono (kleine Labels), Bricolage Grotesque (nur Logo) – über `next/font`, geladen nur in `src/app/info/layout.tsx`.
+  - Am Handy keine Glas-Unschärfe (backdrop-filter), keine ans Scrollen gekoppelten Bewegungen.
+- **Startseite `/` in diesem Projekt:** noch Look „Die Pinnwand“ (Werkstatt, Papier, Töne `--color-web-*`, Schriften Bricolage + Figtree).
+  Die neue Startseite auf www.clavo.online kommt nicht aus diesem Projekt.
+- Die Website sieht immer gleich aus (kein Hell/Dunkel-Umschalten nach Handy-Einstellung).
+- Bewegung per CSS; ein kleines eigenes Skript (`nacht-bewegung.tsx`) darf nur Merker setzen (Einblenden, Kopfzeile).
+  GSAP nur für den Messing-Faden und nur dynamisch geladen. Bei „Bewegung reduzieren“ alles aus.
 - Kontrast WCAG AA.
 
 ## 6. Technik
