@@ -26,7 +26,7 @@ und könnte Anmeldungen von Nutzern auslesen. Deshalb:
 - Der Website gehören **nur** `/`, `/info/…` und `/clavo-website-static/…` (Dateien). Alles andere gehört der App.
 - **Seit 16.12.2026:** Die Startseite www.clavo.online ist ein eigenes Vercel-Projekt (nicht dieses Repo). Es leitet
   `/info/…` und `/clavo-website-static/…` per Routing-Regel an dieses Projekt weiter (clavo-online.vercel.app).
-  Canonical der Infoseiten: `siteConfig.websiteUrl` (https://www.clavo.online). Links zur Startseite als `<a href="/">`, nicht `<Link>`.
+  Canonical der Infoseiten: `siteConfig.websiteUrl` (https://www.clavo.online). Links zur Startseite immer mit voller Adresse `${siteConfig.websiteUrl}/` als `<a>`, nicht `<Link>` und nicht `/`.
 - **Tabu** (nie hier anlegen): `/anmelden`, `/registrieren`, `/passwort-…`, `/auth/…`, `/einrichtung/…`,
   `/willkommen`, `/beta/…`, `/ausprobieren`, `/impressum`, `/datenschutz`, `/nutzungsbedingungen`, `/avv`,
   `/anfrage/…`, `/einbetten/…`, `/dashboard` und alle anderen App-Seiten, `/api/…`, `/robots.txt`, `/sitemap.xml`.

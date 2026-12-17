@@ -9,11 +9,14 @@ import { cn } from "@/lib/cn";
  * Stile in src/app/globals.css (Klassen nacht-…). Links in die App immer <a> mit Adresse aus src/config/links.ts.
  */
 
+/** Startseite: immer www.clavo.online – egal, unter welcher Adresse die Infoseite gerade geöffnet ist */
+const STARTSEITE = `${siteConfig.websiteUrl}/`;
+
 /** Seitenbreite wie auf der Startseite: höchstens 1240 px bzw. 92 % */
 export const BREITE = "mx-auto w-[min(1240px,92vw)]";
 
-/** Abstand zwischen Abschnitten: am Handy ruhiger, am Computer viel Luft */
-export const ABSCHNITT = "relative py-24 sm:py-32 lg:py-40";
+/** Abstand zwischen Abschnitten: am Handy knapper (Seite bleibt kurz), am Computer viel Luft */
+export const ABSCHNITT = "relative py-16 sm:py-32 lg:py-40";
 
 /* ---------- Logo ---------- */
 
@@ -35,8 +38,8 @@ export function NachtKopf() {
   return (
     <header className="nacht-kopf py-3 sm:py-4" data-nacht-kopf>
       <div className={cn(BREITE, "flex items-center justify-between gap-6")}>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Startseite liegt auf www.clavo.online in einem eigenen Projekt: volles Laden statt <Link> */}
-        <a href="/" className="inline-flex min-h-11 items-center rounded-lg" aria-label={`${siteConfig.name} – zur Startseite`}>
+        {/* Startseite liegt auf www.clavo.online in einem eigenen Projekt: volle Adresse, kein <Link> */}
+        <a href={STARTSEITE} className="inline-flex min-h-11 items-center rounded-lg" aria-label={`${siteConfig.name} – zur Startseite`}>
           <NachtLogo />
         </a>
         <div className="flex items-center gap-[18px] text-sm">
@@ -64,9 +67,10 @@ const RECHTLICHES = [
 export function NachtFuss() {
   return (
     <footer className="relative z-[2] border-t border-nacht-linie bg-nacht pt-10 pb-12">
-      <div className={cn(BREITE, "flex flex-wrap items-center justify-between gap-x-5 gap-y-3 text-sm text-nacht-still")}>
+      <div className={cn(BREITE, "flex flex-col gap-y-3 text-sm text-nacht-still sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-5")}>
         <span>© 2026 {siteConfig.name}</span>
-        <nav aria-label="Rechtliches" className="flex flex-wrap gap-x-6">
+        {/* Handy: zwei ordentliche Spalten statt eines einzelnen Links in der letzten Zeile */}
+        <nav aria-label="Rechtliches" className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap">
           {RECHTLICHES.map((r) => (
             <a key={r.name} href={r.ziel} className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-nacht-text">
               {r.name}
@@ -108,8 +112,8 @@ export function NachtKnoepfe({ className }: { className?: string }) {
       <a href={AUSPROBIEREN_LINK} className="nacht-knopf nacht-knopf-gold">
         {siteConfig.name} jetzt ausprobieren <span aria-hidden className="nacht-pfeil">→</span>
       </a>
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Startseite ist ein eigenes Projekt, siehe Kopfzeile */}
-      <a href="/" className="nacht-knopf nacht-knopf-glas">
+      {/* Startseite ist ein eigenes Projekt, siehe Kopfzeile */}
+      <a href={STARTSEITE} className="nacht-knopf nacht-knopf-glas">
         <Home aria-hidden className="size-4" />
         Zur Startseite
       </a>
