@@ -35,7 +35,22 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Die eigenen Vercel-Adressen (…vercel.app) sollen nicht in Suchmaschinen landen – nur www.clavo.online.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
+  /**
+   * Startseite `/` (seit 17.12.2026): fertige Seite aus public/clavo-website-static/startseite/
+   * (eigenes HTML mit 3D-Nagel, kein React). Die Adresse im Browser bleibt `/`.
+   */
+  async rewrites() {
+    return [{ source: "/", destination: `${ASSET_PREFIX}/startseite/index.html` }];
   },
 };
 
