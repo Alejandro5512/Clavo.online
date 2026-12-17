@@ -12,8 +12,8 @@ import { cn } from "@/lib/cn";
 /** Seitenbreite wie auf der Startseite: höchstens 1240 px bzw. 92 % */
 export const BREITE = "mx-auto w-[min(1240px,92vw)]";
 
-/** Abstand zwischen Abschnitten: am Handy ruhiger, am Computer viel Luft */
-export const ABSCHNITT = "relative py-24 sm:py-32 lg:py-40";
+/** Abstand zwischen Abschnitten: am Handy knapper (Seite bleibt kurz), am Computer viel Luft */
+export const ABSCHNITT = "relative py-16 sm:py-32 lg:py-40";
 
 /* ---------- Logo ---------- */
 
@@ -64,9 +64,10 @@ const RECHTLICHES = [
 export function NachtFuss() {
   return (
     <footer className="relative z-[2] border-t border-nacht-linie bg-nacht pt-10 pb-12">
-      <div className={cn(BREITE, "flex flex-wrap items-center justify-between gap-x-5 gap-y-3 text-sm text-nacht-still")}>
+      <div className={cn(BREITE, "flex flex-col gap-y-3 text-sm text-nacht-still sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-5")}>
         <span>© 2026 {siteConfig.name}</span>
-        <nav aria-label="Rechtliches" className="flex flex-wrap gap-x-6">
+        {/* Handy: zwei ordentliche Spalten statt eines einzelnen Links in der letzten Zeile */}
+        <nav aria-label="Rechtliches" className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap">
           {RECHTLICHES.map((r) => (
             <a key={r.name} href={r.ziel} className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-nacht-text">
               {r.name}

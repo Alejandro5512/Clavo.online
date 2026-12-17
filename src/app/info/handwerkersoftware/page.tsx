@@ -352,7 +352,7 @@ function Hero() {
     <section className="relative isolate overflow-hidden" aria-labelledby="hero-titel">
       {/* weicher Messing-Schein hinter dem App-Nachbau */}
       <div aria-hidden className="absolute top-[18%] right-[-10%] -z-10 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(201_164_92/0.16),transparent)]" />
-      <div className={cn(BREITE, "grid min-h-[100svh] grid-cols-1 items-center gap-16 pt-32 pb-20 sm:pt-36 xl:grid-cols-[1.15fr_0.85fr] xl:gap-8 xl:pt-40")}>
+      <div className={cn(BREITE, "grid grid-cols-1 items-center gap-12 pt-28 pb-12 sm:min-h-[100svh] sm:gap-16 sm:pt-36 sm:pb-20 xl:grid-cols-[1.15fr_0.85fr] xl:gap-8 xl:pt-40")}>
         <div className="@container relative max-w-[760px]">
           {/* Messing-Bogen hinter Badge und Überschrift (reines CSS, siehe SEITEN_CSS) */}
           <div aria-hidden className="handwerk-bogen-rahmen">
@@ -378,8 +378,9 @@ function Hero() {
           {/* Fenster und Handy neigen sich jeweils einzeln: Maus über dem Fenster → nur das Fenster richtet sich gerade, über dem Handy → nur das Handy */}
           <div aria-hidden className="relative">
             {/* Handy: nur das Handy – ein Computerfenster wäre bei 375 px nicht lesbar */}
-            <div className="flex justify-center md:hidden">
-              <Handy dunkel className="w-[248px]!">
+            {/* zoom verkleinert das ganze Beispiel-Handy samt Schrift gleichmäßig – so muss man am Handy nicht weit scrollen */}
+            <div className="flex justify-center [zoom:0.7] md:hidden">
+              <Handy dunkel className="w-[220px]!">
                 <HeuteBildschirm />
               </Handy>
             </div>
@@ -467,7 +468,7 @@ function Fragen() {
           {FRAGEN.map(({ frage, text, antwort }) => (
             <details key={frage} name="faq" className="handwerk-frage px-5 py-[18px] sm:px-7 sm:py-[22px]">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-lg font-normal tracking-[-0.02em] text-balance sm:text-[21px]">{frage}</h3>
+                <h3 className="min-w-0 text-[17px] leading-snug font-normal tracking-[-0.02em] text-pretty sm:text-[21px] sm:text-balance">{frage}</h3>
                 <span aria-hidden className="nacht-pm" />
               </summary>
               <p className="max-w-[620px] pt-3.5 font-light text-nacht-leise">{antwort ?? text}</p>
@@ -506,7 +507,7 @@ function Abschluss() {
           loading="lazy"
           decoding="async"
           data-rein="2"
-          className="web-schweben mx-auto w-44 max-w-full drop-shadow-[0_40px_50px_rgb(0_0_0/0.7)] sm:w-60 lg:w-full lg:max-w-xs"
+          className="web-schweben mx-auto w-28 max-w-full drop-shadow-[0_40px_50px_rgb(0_0_0/0.7)] sm:w-60 lg:w-full lg:max-w-xs"
         />
       </div>
     </section>
