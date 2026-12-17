@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Startseite: fertiges HTML/JS mit Bibliotheken (Three.js, GSAP, Lenis) – kein Code dieses Projekts
     "public/clavo-website-static/startseite/**",
+    // Lokale Arbeitskopien von Claude Code (nicht Teil der Website)
+    ".claude/**",
   ]),
 ]);
 

@@ -26,11 +26,12 @@ und könnte Anmeldungen von Nutzern auslesen. Deshalb:
 - Der Website gehören **nur** `/`, `/info/…` und `/clavo-website-static/…` (Dateien). Alles andere gehört der App.
 - **Seit 17.12.2026:** www.clavo.online (Startseite **und** Infoseiten) kommt komplett aus diesem Projekt (Vercel-Projekt `clavo-online`).
   Die Startseite `/` ist fertiges HTML in `public/clavo-website-static/startseite/` (3D-Nagel, Three.js/GSAP/Lenis als Dateien in `vendor/`),
-  eingebunden per `rewrites()` in `next.config.ts`. `robots.txt` erlaubt alles; …vercel.app-Adressen bekommen `noindex`.
+  eingebunden per `rewrites()` in `next.config.ts`. `robots.txt` erlaubt alles und nennt die Sitemap; …vercel.app-Adressen bekommen `noindex`.
+  `sitemap.xml` (`src/app/sitemap.ts`) listet `/` und jede Infoseite unter `src/app/info/` automatisch (Ordner mit `_` nicht).
   Canonical der Infoseiten: `siteConfig.websiteUrl` (https://www.clavo.online). Links zur Startseite immer mit voller Adresse `${siteConfig.websiteUrl}/` als `<a>`, nicht `<Link>` und nicht `/`.
 - **Tabu** (nie hier anlegen): `/anmelden`, `/registrieren`, `/passwort-…`, `/auth/…`, `/einrichtung/…`,
   `/willkommen`, `/beta/…`, `/ausprobieren`, `/impressum`, `/datenschutz`, `/nutzungsbedingungen`, `/avv`,
-  `/anfrage/…`, `/einbetten/…`, `/dashboard` und alle anderen App-Seiten, `/api/…`, `/sitemap.xml`.
+  `/anfrage/…`, `/einbetten/…`, `/dashboard` und alle anderen App-Seiten, `/api/…`.
 - Neue Seiten nur unter `src/app/info/<name>/page.tsx` (Vorlage: `src/app/info/_vorlage`). Die App braucht dafür keine Änderung.
 - `assetPrefix` (`/clavo-website-static`, `src/config/site.ts`) nie ändern – die App leitet genau diesen Pfad weiter.
 - Bilder und Videos nach `public/clavo-website-static/…`, ansprechen mit `ASSET_PREFIX`.

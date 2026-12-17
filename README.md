@@ -61,7 +61,8 @@ Vercel-Adresse, muss die Betreiberin sie dort anpassen.
 
 `/anmelden`, `/registrieren`, `/passwort-…`, `/auth/…`, `/einrichtung/…`, `/willkommen`, `/beta/…`,
 `/ausprobieren`, `/impressum`, `/datenschutz`, `/nutzungsbedingungen`, `/avv`, `/anfrage/…`, `/einbetten/…`,
-`/dashboard` und alle weiteren App-Seiten, `/api/…`, `/robots.txt`, `/sitemap.xml`.
+`/dashboard` und alle weiteren App-Seiten, `/api/…`.
+`/robots.txt` und `/sitemap.xml` kommen aus diesem Projekt (`src/app/robots.ts`, `src/app/sitemap.ts`).
 Eine Seite außerhalb von `/` und `/info/…` wäre unter clavo.online sowieso nicht sichtbar.
 
 ## Neue Unterseite anlegen
