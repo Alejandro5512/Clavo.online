@@ -9,6 +9,9 @@ import { cn } from "@/lib/cn";
  * Stile in src/app/globals.css (Klassen nacht-…). Links in die App immer <a> mit Adresse aus src/config/links.ts.
  */
 
+/** Startseite: immer www.clavo.online – egal, unter welcher Adresse die Infoseite gerade geöffnet ist */
+const STARTSEITE = `${siteConfig.websiteUrl}/`;
+
 /** Seitenbreite wie auf der Startseite: höchstens 1240 px bzw. 92 % */
 export const BREITE = "mx-auto w-[min(1240px,92vw)]";
 
@@ -35,8 +38,8 @@ export function NachtKopf() {
   return (
     <header className="nacht-kopf py-3 sm:py-4" data-nacht-kopf>
       <div className={cn(BREITE, "flex items-center justify-between gap-6")}>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Startseite liegt auf www.clavo.online in einem eigenen Projekt: volles Laden statt <Link> */}
-        <a href="/" className="inline-flex min-h-11 items-center rounded-lg" aria-label={`${siteConfig.name} – zur Startseite`}>
+        {/* Startseite liegt auf www.clavo.online in einem eigenen Projekt: volle Adresse, kein <Link> */}
+        <a href={STARTSEITE} className="inline-flex min-h-11 items-center rounded-lg" aria-label={`${siteConfig.name} – zur Startseite`}>
           <NachtLogo />
         </a>
         <div className="flex items-center gap-[18px] text-sm">
@@ -109,8 +112,8 @@ export function NachtKnoepfe({ className }: { className?: string }) {
       <a href={AUSPROBIEREN_LINK} className="nacht-knopf nacht-knopf-gold">
         {siteConfig.name} jetzt ausprobieren <span aria-hidden className="nacht-pfeil">→</span>
       </a>
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Startseite ist ein eigenes Projekt, siehe Kopfzeile */}
-      <a href="/" className="nacht-knopf nacht-knopf-glas">
+      {/* Startseite ist ein eigenes Projekt, siehe Kopfzeile */}
+      <a href={STARTSEITE} className="nacht-knopf nacht-knopf-glas">
         <Home aria-hidden className="size-4" />
         Zur Startseite
       </a>
