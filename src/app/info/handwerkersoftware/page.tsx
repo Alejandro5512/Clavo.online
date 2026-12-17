@@ -1,21 +1,20 @@
-import { ArrowRight, Check, Home, Plus } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Fenster, HeuteInhalt } from "@/components/website/app-fenster";
 import { Handy, HeuteBildschirm } from "@/components/website/handy";
+import { ABSCHNITT, Badge, BREITE, Eyebrow, NachtKnoepfe } from "@/components/website/nacht/nacht";
 import { AUSPROBIEREN_LINK, BETA_MAIL_LINK } from "@/config/links";
 import { ASSET_PREFIX, siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 /**
- * SEO-Landingpage „Handwerkersoftware“ (15.12.2026, gekürzt am selben Tag) – https://clavo.online/info/handwerkersoftware
+ * SEO-Landingpage „Handwerkersoftware“ (15.12.2026, gekürzt am selben Tag, Design „Nacht“ 16.12.2026) – https://www.clavo.online/info/handwerkersoftware
  * Ziel: Wer bei Google „Handwerkersoftware“ sucht, landet hier und geht weiter zum Ausprobieren oder zur Startseite.
  * Bewusst kurz: Hero · Was Clavo als Handwerkersoftware kann · FAQ · Abschluss.
  * Textregeln aus CLAUDE.md: „du“, keine Zahlen, keine Preise, keine Garantien, nie „klein“, Clavo sendet nie selbst.
  */
 
-const ADRESSE = `${siteConfig.url}/info/handwerkersoftware`;
+const ADRESSE = `${siteConfig.websiteUrl}/info/handwerkersoftware`;
 const TITEL = "Handwerkersoftware für deinen Büroalltag | Clavo";
 const BESCHREIBUNG =
   "Handwerkersoftware für deinen Betrieb: Anfragen, Kunden, Termine und Rechnungen an einem Ort organisieren – gemacht fürs Handy. Probier Clavo aus.";
@@ -35,41 +34,9 @@ export const metadata: Metadata = {
   },
 };
 
-/* ---------- gemeinsame Stile ---------- */
-
-const UEBER = "text-sm font-semibold tracking-[0.14em] uppercase";
-const H2 = "mt-3 font-display text-[2.125rem] hyphens-auto leading-[0.98] font-extrabold tracking-[-0.03em] text-balance sm:text-5xl";
-const FOKUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-accent";
-const HAUPTKNOPF = cn(
-  "web-knopf inline-flex items-center justify-center gap-2 rounded-xl bg-primary font-semibold whitespace-nowrap text-on-primary hover:bg-primary-hover active:bg-primary-pressed",
-  FOKUS,
-);
-const ZWEITKNOPF_DUNKEL = cn(
-  "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-web-werkstatt-linie font-semibold whitespace-nowrap text-web-werkstatt-text hover:border-web-werkstatt-text active:bg-web-werkstatt-hoch",
-  FOKUS,
-);
-
-/** Die zwei Wege von dieser Seite: Ausprobieren (App, <a>) und Startseite (Website, <Link>) */
-function Knoepfe({ gross = false }: { gross?: boolean }) {
-  const hoehe = gross ? "min-h-14 px-7 text-lg" : "min-h-13 px-6 text-base";
-  return (
-    <div className="flex flex-col gap-3 sm:flex-row">
-      <a href={AUSPROBIEREN_LINK} className={cn(HAUPTKNOPF, hoehe)}>
-        {siteConfig.name} jetzt ausprobieren
-        <ArrowRight aria-hidden className="size-5" />
-      </a>
-      {/* Startseite gehört zur Website (gleiche Zone) – darum <Link> */}
-      <Link href="/" className={cn(ZWEITKNOPF_DUNKEL, hoehe)}>
-        <Home aria-hidden className="size-5" />
-        Zur Startseite
-      </Link>
-    </div>
-  );
-}
-
 /* ---------- FAQ (steht genau so auf der Seite und in den strukturierten Daten) ---------- */
 
-const LINK_HELL = "font-semibold text-web-papier-text underline decoration-web-papier-kante underline-offset-4 hover:decoration-web-papier-text";
+const LINK_HELL = "text-nacht-text underline decoration-nacht-messing underline-offset-[3px] hover:decoration-nacht-text";
 
 const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
   {
@@ -128,54 +95,46 @@ export default function HandwerkersoftwareSeite() {
 
 function Hero() {
   return (
-    <section className="web-werkstatt web-lochwand relative isolate overflow-hidden" aria-labelledby="hero-titel">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-4 pt-12 pb-16 sm:px-6 sm:pt-16 lg:pt-20 lg:pb-24 xl:grid-cols-[1.05fr_0.95fr] xl:gap-10">
-        <div>
-          <p className="web-auftritt inline-flex items-center gap-2 rounded-full border border-web-werkstatt-linie px-3 py-1.5 text-sm text-web-werkstatt-text" style={{ animationDelay: "60ms" }}>
-            <span aria-hidden className="size-2 rounded-full bg-web-messing" />
-            Software für Handwerker
-          </p>
-          <h1
-            id="hero-titel"
-            className="web-auftritt mt-6 font-display text-[2.125rem] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance hyphens-auto text-web-werkstatt-text sm:text-6xl"
-            style={{ animationDelay: "120ms" }}
-          >
-            Die Handwerkersoftware, <span className="text-web-werkstatt-leise">die deinen Büroalltag einfacher macht.</span>
+    <section className="relative isolate overflow-hidden" aria-labelledby="hero-titel">
+      {/* weicher Messing-Schein hinter dem App-Nachbau */}
+      <div aria-hidden className="absolute top-[18%] right-[-10%] -z-10 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(201_164_92/0.16),transparent)]" />
+      <div className={cn(BREITE, "grid min-h-[100svh] grid-cols-1 items-center gap-16 pt-32 pb-20 sm:pt-36 xl:grid-cols-[1.15fr_0.85fr] xl:gap-8 xl:pt-40")}>
+        <div className="@container max-w-[760px]">
+          <Badge className="nacht-auftritt mb-[30px]">Software für Handwerker</Badge>
+          <h1 id="hero-titel" className="nacht-h1 nacht-auftritt" style={{ animationDelay: "100ms", "--wort": 9.2 } as CSSProperties}>
+            Die Handwerkersoftware, die deinen Büroalltag <span className="nacht-gold">einfacher macht.</span>
           </h1>
-          <p className="web-auftritt mt-6 max-w-xl text-lg leading-relaxed text-pretty text-web-werkstatt-leise sm:text-xl" style={{ animationDelay: "200ms" }}>
+          <p className="nacht-lede nacht-auftritt mt-[26px] max-w-[520px]" style={{ animationDelay: "220ms" }}>
             {siteConfig.name} hilft Handwerksbetrieben, Anfragen, Kunden, Termine und Rechnungen an einem Ort zu organisieren – am Handy und am Computer.
           </p>
-          <div className="web-auftritt mt-8" style={{ animationDelay: "280ms" }}>
-            <Knoepfe />
-          </div>
-          <p className="web-auftritt mt-4 text-sm text-web-werkstatt-leise" style={{ animationDelay: "340ms" }}>
+          <NachtKnoepfe className="nacht-auftritt mt-[38px]" />
+          <p className="nacht-auftritt mt-[22px] max-w-[460px] text-[13px] text-nacht-still" style={{ animationDelay: "380ms" }}>
             Ohne Anmeldung, ohne E-Mail. Nach 24 Stunden wird alles gelöscht. Unter 18? Dann nur mit Zustimmung deiner Eltern.
           </p>
         </div>
 
         {/* Blickfang: Nachbau der App mit Beispieldaten */}
-        <figure>
-          <div aria-hidden className="relative">
-            <div className="absolute inset-x-[10%] top-[10%] -z-10 h-[75%] rounded-full bg-web-messing/20 blur-[90px]" />
-            {/* Handy: nur das Handy – ein Computerfenster wäre bei 390 px nicht lesbar */}
+        <figure className="nacht-auftritt" style={{ animationDelay: "300ms" }}>
+          <div aria-hidden className="nacht-neigung relative">
+            {/* Handy: nur das Handy – ein Computerfenster wäre bei 375 px nicht lesbar */}
             <div className="flex justify-center md:hidden">
-              <Handy className="web-handy-rein">
+              <Handy dunkel className="w-[248px]!">
                 <HeuteBildschirm />
               </Handy>
             </div>
             {/* Tablet und Computer: App-Fenster, davor das Handy */}
             <div className="relative mx-auto hidden max-w-2xl pb-10 md:block xl:max-w-none">
-              <div className="web-auftritt mr-16 xl:mr-10" style={{ animationDelay: "420ms" }}>
+              <div className="mr-16 overflow-hidden rounded-[22px] ring-1 ring-nacht-linie-stark xl:mr-10">
                 <Fenster aktiv="Heute" pfad="heute" schmal>
                   <HeuteInhalt />
                 </Fenster>
               </div>
-              <Handy className="web-handy-rein absolute right-0 bottom-0 z-10 w-[220px]! xl:right-[-1.5rem]">
+              <Handy dunkel className="absolute right-0 bottom-0 z-10 w-[220px]! xl:right-[-1.5rem]">
                 <HeuteBildschirm />
               </Handy>
             </div>
           </div>
-          <figcaption className="mt-4 text-center text-sm text-web-werkstatt-leise xl:text-left">Beispielansicht: Nachbau der App mit erfundenen Daten.</figcaption>
+          <figcaption className="mt-5 text-center text-[13px] text-nacht-still xl:text-left">Beispielansicht: Nachbau der App mit erfundenen Daten.</figcaption>
         </figure>
       </div>
     </section>
@@ -195,28 +154,29 @@ const PUNKTE = [
 
 function Kurzfassung() {
   return (
-    <section className="bg-page" aria-labelledby="kurz-titel">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:py-28 xl:grid-cols-2 xl:gap-16">
-        <div>
-          <p className={cn(UEBER, "text-web-papier-leise")}>Handwerkersoftware</p>
-          <h2 id="kurz-titel" className={cn(H2, "text-web-papier-text")}>
-            Deine Handwerkersoftware für alles an einem Ort.
+    <section className={ABSCHNITT} aria-labelledby="kurz-titel">
+      <div className={cn(BREITE, "grid gap-14 xl:grid-cols-[1.1fr_0.9fr] xl:items-center xl:gap-16")}>
+        <div className="@container" data-rein>
+          <Eyebrow nummer="01">Handwerkersoftware</Eyebrow>
+          <h2 id="kurz-titel" className="nacht-h2" style={{ "--wort": 9.2 } as CSSProperties}>
+            Deine Handwerkersoftware für <span className="nacht-gold">alles an einem Ort.</span>
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-pretty text-web-papier-leise">
+          <p className="nacht-lede mt-[22px]">
             {siteConfig.name} ist Software für Handwerker und Dienstleister – für Maler, Elektriker, Garten- und Landschaftsbau, Sanitär und Heizung, Reinigung und viele weitere. Ob du gerade
             gründest, allein arbeitest oder ein Team führst: Von der Anfrage bis zur Zahlung bleibt alles an einem Ort. Texte an deine Kunden bereitet {siteConfig.name} vor – senden tust du selbst.
           </p>
         </div>
-        <ul className="self-center rounded-[1.75rem] bg-web-papier p-6 ring-1 ring-web-papier-kante sm:p-8">
-          {PUNKTE.map((p) => (
-            <li key={p} className="flex gap-3 border-b border-web-papier-kante py-3.5 text-base text-web-papier-text first:pt-0 last:border-0 last:pb-0">
-              <span aria-hidden className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-web-werkstatt">
-                <Check className="size-3.5 text-web-werkstatt-text" />
-              </span>
-              {p}
-            </li>
-          ))}
-        </ul>
+        <div className="nacht-karte p-7 sm:p-10" data-rein="1">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="nacht-mono">Was {siteConfig.name} kann</p>
+            <span className="nacht-pille whitespace-nowrap">Am Handy &amp; Computer</span>
+          </div>
+          <ul className="nacht-liste mt-8 flex flex-col gap-3.5 text-[15px] text-nacht-text/90 sm:text-base">
+            {PUNKTE.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -226,25 +186,23 @@ function Kurzfassung() {
 
 function Fragen() {
   return (
-    <section id="faq" className="bg-web-wand" aria-labelledby="faq-titel">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-28">
-        <div>
-          <p className={cn(UEBER, "text-web-papier-leise")}>FAQ</p>
-          <h2 id="faq-titel" className={cn(H2, "text-web-papier-text")}>
-            Fragen zur Handwerkersoftware.
+    <section id="faq" className={cn(ABSCHNITT, "border-t border-nacht-linie")} aria-labelledby="faq-titel">
+      <div className={cn(BREITE, "grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20")}>
+        <div className="@container" data-rein>
+          <Eyebrow nummer="02">FAQ</Eyebrow>
+          <h2 id="faq-titel" className="nacht-h2" style={{ "--wort": 9.2 } as CSSProperties}>
+            Fragen zur <span className="nacht-gold">Handwerkersoftware.</span>
           </h2>
         </div>
 
-        <div className="divide-y divide-web-papier-kante border-y border-web-papier-kante">
+        <div data-rein="1">
           {FRAGEN.map(({ frage, text, antwort }) => (
-            <details key={frage} className="group" name="faq">
-              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-left font-display text-lg font-bold text-web-papier-text sm:text-xl [&::-webkit-details-marker]:hidden">
-                <h3>{frage}</h3>
-                <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full border border-web-papier-kante transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">
-                  <Plus className="size-4" />
-                </span>
+            <details key={frage} name="faq" className="border-t border-nacht-linie py-[22px] last:border-b sm:py-[26px]">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-lg font-normal tracking-[-0.02em] text-balance sm:text-[21px]">{frage}</h3>
+                <span aria-hidden className="nacht-pm" />
               </summary>
-              <p className="max-w-2xl pb-6 text-base leading-relaxed text-web-papier-leise">{antwort ?? text}</p>
+              <p className="max-w-[620px] pt-3.5 font-light text-nacht-leise">{antwort ?? text}</p>
             </details>
           ))}
         </div>
@@ -257,19 +215,18 @@ function Fragen() {
 
 function Abschluss() {
   return (
-    <section className="web-werkstatt relative isolate overflow-hidden" aria-labelledby="abschluss-titel">
-      <div aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-web-messing/20 blur-[120px] lg:left-[72%]" />
-      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-20 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
-        <div>
-          <h2 id="abschluss-titel" className="font-display text-[2.5rem] hyphens-auto leading-[0.92] font-extrabold tracking-[-0.04em] text-balance text-web-werkstatt-text sm:text-6xl lg:text-7xl">
-            Mach deinen Büroalltag einfacher mit {siteConfig.name}.
+    <section className={cn(ABSCHNITT, "isolate overflow-hidden border-t border-nacht-linie")} aria-labelledby="abschluss-titel">
+      <div aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(201_164_92/0.14),transparent)] lg:left-[74%]" />
+      <div className={cn(BREITE, "grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]")}>
+        <div data-rein>
+          <Eyebrow nummer="03">Loslegen</Eyebrow>
+          <h2 id="abschluss-titel" className="nacht-h2">
+            Mach deinen Büroalltag einfacher mit <span className="nacht-gold">{siteConfig.name}.</span>
           </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-web-werkstatt-leise sm:text-xl">
+          <p className="nacht-lede mt-[22px]">
             Probier die Handwerkersoftware in deinem eigenen Probe-Betrieb aus – oder sieh dir auf der Startseite an, was {siteConfig.name} noch kann.
           </p>
-          <div className="mt-8">
-            <Knoepfe gross />
-          </div>
+          <NachtKnoepfe className="mt-[38px]" />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- Datei liegt unter assetPrefix; next/image würde den Pfad der App-Zone nicht kennen */}
         <img
@@ -279,7 +236,8 @@ function Abschluss() {
           height={1200}
           loading="lazy"
           decoding="async"
-          className="web-schweben mx-auto -mt-4 w-48 max-w-full drop-shadow-[0_40px_50px_rgb(0_0_0/0.55)] sm:w-64 lg:mt-0 lg:w-full lg:max-w-sm"
+          data-rein="2"
+          className="web-schweben mx-auto w-44 max-w-full drop-shadow-[0_40px_50px_rgb(0_0_0/0.7)] sm:w-60 lg:w-full lg:max-w-xs"
         />
       </div>
     </section>

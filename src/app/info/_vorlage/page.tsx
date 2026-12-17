@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Badge, BREITE, Eyebrow, NachtKnoepfe } from "@/components/website/nacht/nacht";
+import { cn } from "@/lib/cn";
 
 /**
  * VORLAGE für eine neue Seite unter /info/… – diese Seite selbst ist NICHT erreichbar
@@ -10,8 +12,10 @@ import type { Metadata } from "next";
  * 2. Titel, Beschreibung und Text unten ersetzen.
  * 3. Textregeln aus CLAUDE.md beachten: Betriebe mit „du“ ansprechen, keine erfundenen Zahlen,
  *    keine Garantien, nie „rechtssicher“, keine Preise, keine erfundenen Kundenstimmen.
- * 4. Die Breite legt jede Seite selbst fest (das Layout gibt keine vor). Textseiten behalten die
- *    schmale Spalte aus <article> unten.
+ * 4. Design „Nacht“ (wie www.clavo.online): Bausteine aus src/components/website/nacht/nacht.tsx,
+ *    Stile nacht-… aus globals.css. Vollständiges Beispiel einer Landingpage: src/app/info/handwerkersoftware.
+ *    Sehr lange Wörter in großen Überschriften: Spalte mit Klasse „@container“ und am <h1>/<h2>
+ *    style={{ "--wort": 9.2 }} (Breite des Worts in em) – dann passt es auch bei 375 px.
  */
 export const metadata: Metadata = {
   title: "Titel der Seite",
@@ -20,11 +24,18 @@ export const metadata: Metadata = {
 
 export default function InfoSeite() {
   return (
-    <article className="mx-auto w-full max-w-3xl space-y-6 px-4 py-12 sm:px-6 lg:py-16">
-      <h1 className="font-display text-4xl leading-tight font-extrabold tracking-[-0.03em] sm:text-5xl">Überschrift der Seite</h1>
-      <p className="text-lg leading-relaxed text-ink-muted">Einleitung in ein, zwei Sätzen.</p>
-      <h2 className="pt-4 font-display text-2xl font-bold">Zwischenüberschrift</h2>
-      <p className="text-base leading-relaxed">Text …</p>
+    <article className={cn(BREITE, "max-w-3xl pt-36 pb-28 lg:pt-44 lg:pb-40")}>
+      <Badge className="mb-[30px]">Thema der Seite</Badge>
+      <h1 className="nacht-h1">
+        Überschrift der <span className="nacht-gold">Seite.</span>
+      </h1>
+      <p className="nacht-lede mt-[26px]">Einleitung in ein, zwei Sätzen.</p>
+      <NachtKnoepfe className="mt-[38px]" />
+      <div className="mt-24">
+        <Eyebrow nummer="01">Abschnitt</Eyebrow>
+        <h2 className="nacht-h2">Zwischenüberschrift</h2>
+        <p className="mt-6 font-light text-nacht-leise">Text …</p>
+      </div>
     </article>
   );
 }
