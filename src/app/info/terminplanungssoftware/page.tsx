@@ -248,22 +248,7 @@ const SEITEN_CSS = `
   22%, 100% { background-position: -30% 0, 0 0; }
 }
 
-/* Lösungs-Punkte: jeder Punkt blendet einzeln ein, sobald ER ins Bild kommt (eigenes data-rein am <li>).
-   So wird auch der letzte Punkt sichtbar eingeblendet, wenn die Karte am Handy höher ist als der Bildschirm.
-   Kommen mehrere Punkte gleichzeitig ins Bild, erscheinen sie nacheinander (--punkt). Zeitbasiert, nie ans Scrollen gekoppelt. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-nacht][data-bereit] .termine-glanzkarte .nacht-liste > li[data-rein] {
-    /* lange, sanft auslaufende Kurve: startet zügig, gleitet langsam aus – wirkt weicher als ein harter Stopp */
-    transition:
-      opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(80ms + var(--punkt, 0) * 120ms);
-  }
-  [data-nacht][data-bereit] .termine-glanzkarte .nacht-liste > li[data-rein]:not([data-sichtbar]) {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-}
+/* Listenpunkte der Karte: Einblenden steuert data-rein-punkt (globals.css + nacht-bewegung.tsx) – für alle Infoseiten gleich */
 
 /* 2. Leuchtrand um die Karte */
 .termine-glanz {
@@ -485,8 +470,8 @@ function ProblemLoesung() {
               <span className="nacht-pille whitespace-nowrap">Mit Zusage</span>
             </div>
             <ul className="nacht-liste mt-8 flex flex-col gap-3.5 text-[15px] text-nacht-text/90 sm:text-base">
-              {LOESUNG.map((p, i) => (
-                <li key={p} data-rein style={{ "--punkt": i } as CSSProperties}>
+              {LOESUNG.map((p) => (
+                <li key={p} data-rein-punkt="">
                   {p}
                 </li>
               ))}

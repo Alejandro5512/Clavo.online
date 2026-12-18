@@ -229,28 +229,7 @@ const SEITEN_CSS = `
   22%, 100% { background-position: -30% 0, 0 0; }
 }
 
-/* Lösungs-Punkte erscheinen nacheinander, sobald die Karte ins Bild kommt (zeitbasiert) */
-@media (prefers-reduced-motion: no-preference) {
-  /* Erst blendet die Karte ein, danach folgen die Punkte – etwas langsamer, damit man das Nacheinander sieht */
-  [data-nacht][data-bereit] .dienst-glanzkarte .nacht-liste > li {
-    transition:
-      opacity 0.8s var(--nacht-weich),
-      transform 0.8s var(--nacht-weich);
-    transition-delay: calc(var(--rein-folge, 0) * 90ms + 550ms + var(--punkt, 0) * 170ms);
-  }
-  [data-nacht][data-bereit] [data-rein]:not([data-sichtbar]) .dienst-glanzkarte .nacht-liste > li {
-    opacity: 0;
-    transform: translateX(-18px);
-  }
-  /* Der Messing-Punkt „ploppt“ kurz nach seiner Zeile auf */
-  [data-nacht][data-bereit] .dienst-glanzkarte .nacht-liste > li::before {
-    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-delay: calc(var(--rein-folge, 0) * 90ms + 750ms + var(--punkt, 0) * 170ms);
-  }
-  [data-nacht][data-bereit] [data-rein]:not([data-sichtbar]) .dienst-glanzkarte .nacht-liste > li::before {
-    transform: scale(0);
-  }
-}
+/* Listenpunkte der Karte: Einblenden steuert data-rein-punkt (globals.css + nacht-bewegung.tsx) – für alle Infoseiten gleich */
 
 /* 2. Leuchtrand um die Karte */
 .dienst-glanz {
@@ -457,8 +436,8 @@ function Kurzfassung() {
               <span className="nacht-pille whitespace-nowrap">Am Handy &amp; Computer</span>
             </div>
             <ul className="nacht-liste mt-8 flex flex-col gap-3.5 text-[15px] text-nacht-text/90 sm:text-base">
-              {PUNKTE.map((p, i) => (
-                <li key={p} style={{ "--punkt": i } as CSSProperties}>
+              {PUNKTE.map((p) => (
+                <li key={p} data-rein-punkt="">
                   {p}
                 </li>
               ))}

@@ -261,22 +261,7 @@ const SEITEN_CSS = `
   22%, 100% { background-position: -30% 0, 0 0; }
 }
 
-/* Lösungs-Punkte erscheinen nacheinander, sobald die Karte ins Bild kommt.
-   Als Animation mit festem Endzustand (fill-mode both): Am Ende sind IMMER alle Punkte voll sichtbar –
-   egal wie schnell gescrollt wird. Auslöser ist nur die Karte selbst (data-sichtbar am Karten-Rahmen). */
-@media (prefers-reduced-motion: no-preference) {
-  [data-nacht][data-bereit] [data-rein]:not([data-sichtbar]) .kunden-glanzkarte .nacht-liste > li {
-    opacity: 0;
-  }
-  [data-nacht][data-bereit] [data-rein][data-sichtbar] .kunden-glanzkarte .nacht-liste > li {
-    animation: kunden-punkt 0.7s var(--nacht-weich) both;
-    animation-delay: calc(450ms + var(--punkt, 0) * 260ms);
-  }
-}
-@keyframes kunden-punkt {
-  from { opacity: 0; transform: translateX(-24px); }
-  to { opacity: 1; transform: none; }
-}
+/* Listenpunkte der Karte: Einblenden steuert data-rein-punkt (globals.css + nacht-bewegung.tsx) – für alle Infoseiten gleich */
 
 /* 2. Leuchtrand um die Karte */
 .kunden-glanz {
@@ -506,8 +491,8 @@ function ProblemLoesung() {
               <span className="nacht-pille whitespace-nowrap">Am Handy &amp; Computer</span>
             </div>
             <ul className="nacht-liste mt-8 flex flex-col gap-3.5 text-[15px] text-nacht-text/90 sm:text-base">
-              {LOESUNG.map((p, i) => (
-                <li key={p} style={{ "--punkt": i } as CSSProperties}>
+              {LOESUNG.map((p) => (
+                <li key={p} data-rein-punkt="">
                   {p}
                 </li>
               ))}

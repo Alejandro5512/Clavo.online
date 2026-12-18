@@ -74,11 +74,15 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
   },
   {
     frage: "Ist Clavo für Selbstständige und Betriebe mit wenigen Mitarbeitern geeignet?",
-    text: "Ja. Clavo ist als Bürosoftware für Selbstständige, Gründer und Betriebe mit wenigen Mitarbeitern gedacht – mit kurzen Schritten und großen Knöpfen, auch am Handy. Wie sich das anfühlt, siehst du über „Clavo jetzt ausprobieren“ in einem Probe-Betrieb mit Beispieldaten.",
+    text: "Ja. Clavo ist als Bürosoftware für Selbstständige und Betriebe mit wenigen Mitarbeitern gedacht – und als Gründungssoftware für alle, die gerade starten. Kurze Schritte und große Knöpfe, auch am Handy. Wie sich das anfühlt, siehst du über „Clavo jetzt ausprobieren“ in einem Probe-Betrieb mit Beispieldaten.",
     antwort: (
       <>
-        Ja. {siteConfig.name} ist als Bürosoftware für Selbstständige, Gründer und Betriebe mit wenigen Mitarbeitern gedacht – mit kurzen Schritten und großen Knöpfen, auch am Handy. Wie
-        sich das anfühlt, siehst du über{" "}
+        Ja. {siteConfig.name} ist als Bürosoftware für Selbstständige und Betriebe mit wenigen Mitarbeitern gedacht – und als{" "}
+        {/* Infoseite im selben Projekt – darum <Link> */}
+        <Link href="/info/gruendungssoftware" className={LINK_HELL}>
+          Gründungssoftware
+        </Link>{" "}
+        für alle, die gerade starten. Kurze Schritte und große Knöpfe, auch am Handy. Wie sich das anfühlt, siehst du über{" "}
         <a href={AUSPROBIEREN_LINK} className={LINK_HELL}>
           „Clavo jetzt ausprobieren“
         </a>{" "}
@@ -255,21 +259,7 @@ const SEITEN_CSS = `
   22%, 100% { background-position: -30% 0, 0 0; }
 }
 
-/* Lösungs-Punkte: jeder Punkt hat ein eigenes data-rein und blendet erst ein, wenn ER ins Bild kommt.
-   Am Computer kommen alle gleichzeitig ins Bild → sie erscheinen nacheinander (Staffel über --punkt);
-   am Handy erscheint jeder Punkt beim Hinscrollen, statt unsichtbar unterhalb des Bildschirms abzulaufen. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-nacht][data-bereit] .buero-glanzkarte .nacht-liste > li[data-rein] {
-    transition:
-      opacity 0.7s var(--nacht-weich),
-      transform 0.7s var(--nacht-weich);
-    transition-delay: calc(250ms + var(--punkt, 0) * 90ms);
-  }
-  [data-nacht][data-bereit] .buero-glanzkarte .nacht-liste > li[data-rein]:not([data-sichtbar]) {
-    opacity: 0;
-    transform: translateX(-12px);
-  }
-}
+/* Listenpunkte der Karte: Einblenden steuert data-rein-punkt (globals.css + nacht-bewegung.tsx) – für alle Infoseiten gleich */
 
 /* 2. Leuchtrand um die Karte */
 .buero-glanz {
@@ -494,8 +484,8 @@ function ProblemLoesung() {
               <span className="nacht-pille whitespace-nowrap">Alles an einem Ort</span>
             </div>
             <ul className="nacht-liste mt-8 flex flex-col gap-3.5 text-[15px] text-nacht-text/90 sm:text-base">
-              {LOESUNG.map((p, i) => (
-                <li key={p} data-rein="" style={{ "--punkt": i } as CSSProperties}>
+              {LOESUNG.map((p) => (
+                <li key={p} data-rein-punkt="">
                   <span className="min-w-0">{p}</span>
                 </li>
               ))}

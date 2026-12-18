@@ -229,19 +229,7 @@ const SEITEN_CSS = `
   22%, 100% { background-position: -30% 0, 0 0; }
 }
 
-/* Lösungs-Punkte erscheinen nacheinander, sobald die Karte ins Bild kommt (zeitbasiert) */
-@media (prefers-reduced-motion: no-preference) {
-  [data-nacht][data-bereit] .handwerk-glanzkarte .nacht-liste > li {
-    transition:
-      opacity 0.7s var(--nacht-weich),
-      transform 0.7s var(--nacht-weich);
-    transition-delay: calc(var(--rein-folge, 0) * 90ms + 350ms + var(--punkt, 0) * 110ms);
-  }
-  [data-nacht][data-bereit] [data-rein]:not([data-sichtbar]) .handwerk-glanzkarte .nacht-liste > li {
-    opacity: 0;
-    transform: translateX(-12px);
-  }
-}
+/* Listenpunkte der Karte: Einblenden steuert data-rein-punkt (globals.css + nacht-bewegung.tsx) – für alle Infoseiten gleich */
 
 /* 2. Leuchtrand um die Karte */
 .handwerk-glanz {
@@ -438,8 +426,8 @@ function Kurzfassung() {
               <span className="nacht-pille whitespace-nowrap">Am Handy &amp; Computer</span>
             </div>
             <ul className="nacht-liste mt-8 flex flex-col gap-3.5 text-[15px] text-nacht-text/90 sm:text-base">
-              {PUNKTE.map((p, i) => (
-                <li key={p} style={{ "--punkt": i } as CSSProperties}>
+              {PUNKTE.map((p) => (
+                <li key={p} data-rein-punkt="">
                   {p}
                 </li>
               ))}

@@ -224,24 +224,7 @@ const SEITEN_CSS = `
   22%, 100% { background-position: -30% 0, 0 0; }
 }
 
-/* Punkte erscheinen nacheinander (zeitbasiert). Jeder Punkt hat ein eigenes data-rein und startet erst, wenn ER ins Bild kommt –
-   sonst wären die unteren Punkte am Handy schon fertig eingeblendet, bevor man sie sieht. */
-@media (prefers-reduced-motion: no-preference) {
-  /* Übergang nur beim Hereinkommen – das Verstecken beim Laden passiert sofort (sonst blenden die Punkte erst langsam aus) */
-  [data-nacht][data-bereit] .auftrag-glanzkarte .nacht-liste > li[data-rein]:not([data-sichtbar]) {
-    transition: none;
-  }
-  [data-nacht][data-bereit] .auftrag-glanzkarte .nacht-liste > li[data-rein][data-sichtbar] {
-    transition:
-      opacity 0.7s var(--nacht-weich),
-      transform 0.7s var(--nacht-weich);
-    transition-delay: calc(250ms + var(--punkt, 0) * 140ms);
-  }
-  [data-nacht][data-bereit] .auftrag-glanzkarte .nacht-liste > li[data-rein]:not([data-sichtbar]) {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-}
+/* Listenpunkte der Karte: Einblenden steuert data-rein-punkt (globals.css + nacht-bewegung.tsx) – für alle Infoseiten gleich */
 
 /* App-Nachbau im Hero: PC-Fenster und Handy neigen sich einzeln. Nur das Gerät unter der Maus richtet sich gerade
    (nur mit Maus; am Handy-Bildschirm und bei „Bewegung reduzieren“ keine Neigung). */
@@ -486,8 +469,8 @@ function Kurzfassung() {
               <span className="nacht-pille whitespace-nowrap">Von der Anfrage bis „fertig“</span>
             </div>
             <ul className="nacht-liste mt-8 flex flex-col gap-3.5 text-[15px] text-nacht-text/90 sm:text-base">
-              {PUNKTE.map((p, i) => (
-                <li key={p} data-rein="" style={{ "--punkt": i } as CSSProperties}>
+              {PUNKTE.map((p) => (
+                <li key={p} data-rein-punkt="">
                   {p}
                 </li>
               ))}

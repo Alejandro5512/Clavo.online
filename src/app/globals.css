@@ -779,6 +779,20 @@ details[open] .nacht-pm::after {
       transform 0.9s var(--nacht-weich);
     transition-delay: calc(var(--rein-folge, 0) * 90ms);
   }
+  /* Listenpunkte (data-rein-punkt): jeder blendet ein, sobald ein Stück zu sehen ist; mehrere gleichzeitig → von oben
+     nach unten nacheinander (Wartezeit --verzoegerung setzt nacht-bewegung.tsx). Verstecken ohne Übergang, nur das Einblenden ist weich. */
+  [data-nacht][data-bereit] [data-rein-punkt]:not([data-sichtbar]) {
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: none;
+  }
+  [data-nacht][data-bereit] [data-rein-punkt][data-sichtbar] {
+    transition:
+      opacity 0.8s var(--nacht-weich),
+      transform 0.8s var(--nacht-weich);
+    /* Wartezeit setzt nacht-bewegung.tsx (Warteschlange je Karte): erst kurz die Karte, dann Punkt für Punkt */
+    transition-delay: var(--verzoegerung, 0ms);
+  }
 }
 @keyframes nacht-auftritt {
   from {
