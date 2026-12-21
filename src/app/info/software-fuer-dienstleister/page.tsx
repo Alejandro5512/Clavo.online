@@ -9,7 +9,7 @@ import { ASSET_PREFIX, siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 /**
- * SEO-Landingpage „Software für Dienstleister“ (15.12.2026, Design „Nacht“ 17.12.2026) – https://clavo.online/info/software-fuer-dienstleister
+ * SEO-Landingpage „Software für Dienstleister“ (15.12.2026, Design „Nacht“ 17.12.2026) – https://www.clavo.online/info/software-fuer-dienstleister
  * Ziel: Wer bei Google „Software für Dienstleister“ sucht, landet hier und geht weiter zum Ausprobieren oder zur Startseite.
  * Bewusst kurz (Wunsch der Betreiber): Hero · Kurzfassung · FAQ · Abschluss. Alles Weitere steht auf der Startseite.
  * Abgrenzung: /info/handwerkersoftware = Handwerksbetriebe; diese Seite = Selbstständige und Dienstleister allgemein.
@@ -18,7 +18,7 @@ import { cn } from "@/lib/cn";
  * Beim Umbau auf „Nacht“ unverändert geblieben: Adresse, Titel, Beschreibung, Canonical, H1, H2/H3, FAQ, JSON-LD, interne Links.
  */
 
-const ADRESSE = `${siteConfig.url}/info/software-fuer-dienstleister`;
+const ADRESSE = `${siteConfig.websiteUrl}/info/software-fuer-dienstleister`;
 const TITEL = "Software für Dienstleister: alles an einem Ort | Clavo";
 const BESCHREIBUNG =
   "Software für Dienstleister und Selbstständige: Anfragen, Kunden, Termine, Aufträge und Rechnungen an einem Ort – gemacht fürs Handy. Probier Clavo aus.";
