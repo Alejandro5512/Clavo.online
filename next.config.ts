@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  /** Häufiger Tippfehler (ein „s“ zu wenig) → richtige Adresse */
+  async redirects() {
+    return [{ source: "/info/angebotsoftware", destination: "/info/angebotssoftware", permanent: true }];
+  },
   /**
    * Startseite `/` (seit 17.12.2026): fertige Seite aus public/clavo-website-static/startseite/
    * (eigenes HTML mit 3D-Nagel, kein React). Die Adresse im Browser bleibt `/`.
