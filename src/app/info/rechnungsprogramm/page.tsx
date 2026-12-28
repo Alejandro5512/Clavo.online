@@ -58,10 +58,10 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
   },
   {
     frage: "Ist Clavo als Rechnungsprogramm für Selbstständige geeignet?",
-    text: "Ja – für Selbstständige genauso wie für Betriebe mit Team. Über „Clavo jetzt ausprobieren“ bekommst du einen eigenen Probe-Betrieb mit Beispieldaten, ohne Anmeldung. Nach 24 Stunden wird alles gelöscht.",
+    text: "Ja – vor allem für Selbstständige, die allein arbeiten. Über „Clavo jetzt ausprobieren“ bekommst du einen eigenen Probe-Betrieb mit Beispieldaten, ohne Anmeldung. Nach 24 Stunden wird alles gelöscht.",
     antwort: (
       <>
-        Ja – für Selbstständige genauso wie für Betriebe mit Team. Über{" "}
+        Ja – vor allem für Selbstständige, die allein arbeiten. Über{" "}
         <a href={AUSPROBIEREN_LINK} className={LINK_HELL}>
           „Clavo jetzt ausprobieren“
         </a>{" "}
@@ -425,7 +425,7 @@ function Kurzfassung() {
             {siteConfig.name} einfacher.
           </p>
           <p className="mt-5 max-w-[560px] font-light text-nacht-leise">
-            Ein Rechnungsprogramm für Gründer, Freelancer, Dienstleister und Handwerker – von Selbstständigen bis zu Betrieben mit Team.
+            Ein Rechnungsprogramm für Gründer, Freelancer, Dienstleister und Handwerker, die allein arbeiten.
           </p>
           <p className="mt-5 max-w-[560px] font-light text-nacht-leise">
             Alles Weitere zeigt dir die{" "}

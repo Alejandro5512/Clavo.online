@@ -73,11 +73,11 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
     text: "Du wechselst nicht ständig zwischen mehreren Programmen und suchst Informationen nicht an verschiedenen Stellen zusammen. Kunde, Termin, Auftrag und Rechnung hängen zusammen, darum behältst du leichter den Überblick. Die Zeit, die du dabei sparst, bleibt für deine Kunden.",
   },
   {
-    frage: "Ist Clavo für Selbstständige und Betriebe mit wenigen Mitarbeitern geeignet?",
-    text: "Ja. Clavo ist als Bürosoftware für Selbstständige und Betriebe mit wenigen Mitarbeitern gedacht – und als Gründungssoftware für alle, die gerade starten. Kurze Schritte und große Knöpfe, auch am Handy. Wie sich das anfühlt, siehst du über „Clavo jetzt ausprobieren“ in einem Probe-Betrieb mit Beispieldaten.",
+    frage: "Ist Clavo für Selbstständige, die allein arbeiten, geeignet?",
+    text: "Ja. Clavo ist als Bürosoftware vor allem für Selbstständige gedacht, die allein arbeiten – und als Gründungssoftware für alle, die gerade starten. Kurze Schritte und große Knöpfe, auch am Handy. Wie sich das anfühlt, siehst du über „Clavo jetzt ausprobieren“ in einem Probe-Betrieb mit Beispieldaten.",
     antwort: (
       <>
-        Ja. {siteConfig.name} ist als Bürosoftware für Selbstständige und Betriebe mit wenigen Mitarbeitern gedacht – und als{" "}
+        Ja. {siteConfig.name} ist als Bürosoftware vor allem für Selbstständige gedacht, die allein arbeiten – und als{" "}
         {/* Infoseite im selben Projekt – darum <Link> */}
         <Link href="/info/gruendungssoftware" className={LINK_HELL}>
           Gründungssoftware

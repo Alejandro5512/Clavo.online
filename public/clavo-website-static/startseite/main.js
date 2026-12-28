@@ -22,7 +22,7 @@
   }
   const big = $('#bigCal');
   if (big) {
-    const ev = { 9: ['Website-Termin Café', 1], 11: ['Besichtigung Bad', 1], 14: ['Fenster putzen', 1], 16: ['Hecke schneiden', 0], 18: ['Flur streichen', 0] };
+    const ev = { 9: ['Website-Termin Café', 1], 11: ['Nachhilfe Mathe', 1], 14: ['Fenster putzen', 1], 16: ['Hecke schneiden', 0], 18: ['Familienfotos', 0] };
     let html = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<span class="h">${d}</span>`).join('');
     const days = [30, ...Array.from({ length: 31 }, (_, i) => i + 1), 1, 2, 3];
     days.forEach((d, i) => {
@@ -32,34 +32,30 @@
     });
     big.innerHTML = html;
   }
-  // ---------- trade picker: the request form adapts to the trade (example fields)
+  // ---------- "Für wen?": example request forms, sorted by how people work (not by trade).
+  // [tab, example, fields] – examples avoid trades that need a licence or a master craftsman's certificate.
   const TRADES = [
-    ['Maler', 'Malerbetrieb', [['Was soll gemacht werden?', ['Streichen', 'Tapezieren', 'Lackieren'], 0], ['Fläche ungefähr', '12 m²'], ['Welche Räume?', 'Kinderzimmer']]],
-    ['Fensterputzen', 'Fensterreinigung', [['Was soll gereinigt werden?', ['Fenster', 'Wintergarten', 'Schaufenster'], 0], ['Wie viele Fenster?', 'ca. 20, innen und außen'], ['Wie oft?', ['Einmalig', 'Regelmäßig'], 1]]],
-    ['Webdesign', 'Webdesign-Studio', [['Was brauchst du?', ['Neue Website', 'Relaunch', 'Onlineshop'], 0], ['Wie viele Seiten?', 'ca. 5 Seiten'], ['Texte und Fotos da?', ['Ja', 'Teilweise', 'Nein'], 1]]],
-    ['Elektriker', 'Elektrobetrieb', [['Worum geht es?', ['Steckdosen', 'Beleuchtung', 'Störung'], 2], ['Was ist passiert?', 'Sicherung fliegt raus'], ['Wie dringend?', ['Heute', 'Diese Woche', 'Egal'], 1]]],
-    ['Reinigung', 'Reinigungsservice', [['Was soll gereinigt werden?', ['Büro', 'Wohnung', 'Treppenhaus'], 0], ['Fläche ungefähr', '90 m²'], ['Wie oft?', ['Einmalig', 'Regelmäßig'], 1]]],
-    ['Fotografie', 'Fotostudio', [['Anlass', ['Hochzeit', 'Business', 'Familie'], 1], ['Wunschtermin', 'März, vormittags'], ['Wie viele Personen?', '3']]],
-    ['Garten- und Landschaftspflege', 'Gartenbau', [['Was steht an?', ['Hecke', 'Rasen', 'Zaun'], 0], ['Beschreibung', 'Hecke schneiden, ca. 25 m'], ['Wunschzeitraum', 'Frühjahr']]],
-    ['Sanitär und Heizung', 'SHK-Betrieb', [['Worum geht es?', ['Heizung', 'Bad', 'Rohr'], 0], ['Was ist passiert?', 'Heizung wird nicht warm'], ['Wie dringend?', ['Heute', 'Diese Woche', 'Egal'], 0]]],
-    ['Hausmeisterdienste', 'Hausmeisterservice', [['Objekt', ['Mehrfamilienhaus', 'Gewerbe'], 0], ['Leistungen', 'Treppenhaus, Winterdienst'], ['Wie oft?', ['Wöchentlich', 'Monatlich'], 0]]],
-    ['Umzug und Transport', 'Umzugsservice', [['Von – nach', 'Musterstadt → Beispielhausen'], ['Wohnungsgröße', ['1–2 Zi.', '3–4 Zi.', 'größer'], 1], ['Wunschtermin', 'Ende Januar']]],
+    ['Du fährst zu Kunden', 'Fensterreinigung', [['Was soll gereinigt werden?', ['Fenster', 'Wintergarten', 'Schaufenster'], 0], ['Wie viele Fenster?', 'ca. 20, innen und außen'], ['Wie oft?', ['Einmalig', 'Regelmäßig'], 1]]],
+    ['Kunden kommen zu dir', 'Nachhilfe', [['Welches Fach?', ['Mathe', 'Deutsch', 'Englisch'], 0], ['Welche Klasse?', '8. Klasse'], ['Wann passt es dir?', ['Nachmittags', 'Abends', 'Samstags'], 0]]],
+    ['Du gestaltest etwas', 'Logo-Design', [['Was brauchst du?', ['Logo', 'Visitenkarte', 'Beides'], 0], ['Wofür ist es?', 'Café, Eröffnung im März'], ['Gibt es schon Ideen?', ['Ja', 'Nein'], 1]]],
+    ['Du fertigst auf Anfrage', 'Keramik', [['Was hättest du gern?', ['Tassen', 'Teller', 'Vase'], 0], ['Wie viele?', '6 Stück, blau'], ['Bis wann?', 'Mitte Februar']]],
+    ['Etwas ganz Eigenes', 'Deine Idee', [['Deine erste Frage', 'Du legst sie selbst fest'], ['Deine zweite Frage', 'zum Beispiel: Worum geht es?'], ['Deine dritte Frage', 'zum Beispiel: Bis wann?']]],
   ];
   const tradesEl = $('#trades'), fieldsEl = $('#formFields');
   let tradeIdx = 0, auto = null;
   const showTrade = i => {
     tradeIdx = i;
-    const [name, biz, fields] = TRADES[i];
+    const [, biz, fields] = TRADES[i];
     $$('button', tradesEl).forEach((b, j) => b.setAttribute('aria-selected', j === i));
-    $('#formTrade').textContent = name;
-    $('#formTitle').textContent = `Anfrage an ${biz} Beispiel`;
+    $('#formTrade').textContent = biz;
+    $('#formTitle').textContent = i === TRADES.length - 1 ? 'Anfrage an dein Business' : `Anfrage an ${biz} Beispiel`;
     fieldsEl.innerHTML = [['Dein Name', 'Lena Beispiel'], ...fields].map(([l, v, on], k) =>
       `<div class="field" style="animation-delay:${k * 70}ms"><label>${l}</label>${Array.isArray(v)
         ? `<div class="opts">${v.map((o, n) => `<span class="${n === on ? 'on' : ''}">${o}</span>`).join('')}</div>`
         : `<div class="in">${v}</div>`}</div>`).join('');
   };
   if (tradesEl) {
-    tradesEl.innerHTML = TRADES.map(([n], i) => `<button role="tab" type="button">${n}</button>`).join('') + '<span class="more">und viele weitere</span>';
+    tradesEl.innerHTML = TRADES.map(([n], i) => `<button role="tab" type="button">${n}</button>`).join('');
     $$('button', tradesEl).forEach((b, i) => b.addEventListener('click', () => { clearInterval(auto); auto = null; showTrade(i); }));
     showTrade(0);
     // cycle through trades while the section is on screen, until someone picks one
@@ -110,7 +106,7 @@
       e.preventDefault(); lenis.scrollTo(id, { offset: -20, duration: 1.6 });
     }));
     // Hero → story: you scroll freely (and can read everything), but once you stop
-    // more than halfway down, the page settles softly onto "Zettel hier, WhatsApp da …".
+    // more than halfway down, the page settles softly onto "Gute Idee. Und jetzt?".
     let idle = null, settling = false;
     const storyTop = () => $('#story').offsetTop;
     if (!touch) lenis.on('scroll', l => {
@@ -161,7 +157,7 @@
     // desktop: the scroll position drives the scene; the last 30% of the pin holds "Ein Nagel. Alles hält."
     ScrollTrigger.create({ trigger: '#story', start: 'top top', end: 'bottom bottom', onUpdate: s => renderStory(Math.min(1, s.progress / 0.7)) });
   } else {
-    // phone: a small scroll into "Zettel hier …" plays the strike like a short video.
+    // phone: a small scroll into "Gute Idee …" plays the strike like a short video.
     // No overflow toggling (that makes iOS jump/vibrate): while it plays, finger scrolling is simply ignored;
     // the section is pinned anyway, so momentum that is already running just glides inside the pin.
     const state = { p: 0 }; let played = false, tween = null, blocking = false;

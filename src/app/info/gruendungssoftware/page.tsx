@@ -13,15 +13,16 @@ import { cn } from "@/lib/cn";
  * Ziel: Wer gerade gründet oder sich selbstständig macht und „Gründungssoftware“ sucht, landet hier und geht weiter
  * zum Ausprobieren oder zur Startseite.
  * Aufbau: Hero · Herausforderungen → Lösung · Vorteile mit „Für wen?“ · FAQ · Abschluss.
- * Abgrenzung: Clavo hilft NICHT bei der Gründung selbst (Businessplan, Gewerbeanmeldung, Finanzierung),
- * sondern dabei, den Betrieb von Anfang an zu organisieren. Keine Angebote, keine Buchhaltung versprechen.
+ * Stand 28.12.2026 (im Probe-Betrieb nachgesehen): Die App macht einen Businessplan-Entwurf, rechnet einen Richtwert für den Preis pro
+ * Stunde aus und bereitet die Angaben für Gewerbeanmeldung und Finanzamt vor. Anmelden tut der Nutzer selbst.
+ * Nicht versprechen: Finanzierung, Buchhaltung, Rechts- oder Steuerberatung, dass jede Idee erlaubt ist.
  * Textregeln aus CLAUDE.md: „du“, keine Zahlen, keine Preise, keine Garantien, nie „klein“, Clavo sendet nie selbst.
  */
 
 const ADRESSE = `${siteConfig.websiteUrl}/info/gruendungssoftware`;
 const TITEL = "Gründungssoftware: Selbstständigkeit organisieren | Clavo";
 const BESCHREIBUNG =
-  "Gründungssoftware für Existenzgründer und Selbstständige: Kunden, Anfragen, Termine, Aufträge und Rechnungen von Anfang an an einem Ort organisieren. Probier Clavo aus.";
+  "Gründungssoftware für alle, die sich selbstständig machen: Businessplan, Preis und Gewerbeanmeldung vorbereiten, Kunden und Rechnungen organisieren. Probier Clavo aus.";
 
 export const metadata: Metadata = {
   title: { absolute: TITEL },
@@ -48,11 +49,11 @@ const LINK_HELL = "text-nacht-text underline decoration-nacht-messing underline-
 const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
   {
     frage: "Welche Software brauche ich für meine Unternehmensgründung?",
-    text: "Für den Start einer Unternehmensgründung brauchst du vor allem eine Software für die tägliche Verwaltung: Kunden, Anfragen, Termine, Aufträge und Rechnungen. Clavo übernimmt genau diesen Teil. Für Buchhaltung und Steuer nutzt du weiter passende Programme oder deine Steuerberatung – und Businessplan, Gewerbeanmeldung oder Finanzierung gehören nicht zu Clavo.",
+    text: "Am Anfang hilft eine Software, die dich vom ersten Plan bis zur ersten Rechnung begleitet. Clavo macht einen Entwurf für deinen Businessplan, rechnet einen Richtwert für deinen Preis aus und bereitet die Angaben für die Gewerbeanmeldung vor. Danach organisierst du damit Kunden, Termine, Aufträge und Rechnungen. Buchhaltung, Steuerberatung und Finanzierung gehören nicht zu Clavo.",
   },
   {
     frage: "Was ist eine Gründungssoftware?",
-    text: "Eine Gründungssoftware ist ein Programm, mit dem du deinen Betrieb von Anfang an organisierst. Es hilft nicht bei der Gründung selbst, sondern bei allem, was danach jeden Tag anfällt: Kunden, Termine, Aufträge und Rechnungen an einem Ort statt verteilt auf Zettel, Chats und Tabellen.",
+    text: "Eine Gründungssoftware ist ein Programm, das dir beim Start in die Selbstständigkeit hilft: erst beim Planen und Vorbereiten, danach bei allem, was jeden Tag anfällt. Kunden, Termine, Aufträge und Rechnungen stehen dann an einem Ort statt verteilt auf Zettel, Chats und Tabellen. Anmelden musst du dein Gewerbe selbst.",
   },
   {
     frage: "Welche Software eignet sich für Selbstständige?",
@@ -395,8 +396,8 @@ function Hero() {
             Starte organisiert in deine Selbstständigkeit&nbsp;– <span className="nacht-gold gruender-schimmer">mit der Gründungssoftware {siteConfig.name}.</span>
           </h1>
           <p className="nacht-lede nacht-auftritt mt-[26px] max-w-[540px]" style={{ animationDelay: "220ms" }}>
-            {siteConfig.name} ist die Gründungssoftware, mit der du Verwaltung und geschäftliche Abläufe von Anfang an zentral organisierst: Anfragen, Kunden, Termine, Aufträge und Rechnungen – am Handy und am
-            Computer.
+            {siteConfig.name} ist die Gründungssoftware, die dich vom ersten Plan bis zur ersten Rechnung begleitet: Businessplan, Preis und Gewerbeanmeldung vorbereiten, dann Kunden, Termine und Rechnungen organisieren – am Handy
+            und am Computer.
           </p>
           <NachtKnoepfe className="nacht-auftritt mt-[38px]" />
           <p className="nacht-auftritt mt-[22px] max-w-[460px] text-[13px] text-nacht-still" style={{ animationDelay: "380ms" }}>
@@ -438,8 +439,8 @@ function Hero() {
 /* ---------- 2. Herausforderungen → Lösung ---------- */
 
 const PROBLEME = [
-  "Viele organisatorische Aufgaben gleichzeitig",
-  "Erste Kunden und Aufträge im Blick behalten",
+  "Einen Plan aufschreiben und einen Preis finden",
+  "Klären, was du anmelden musst",
   "Rechnungen schreiben und wissen, was noch offen ist",
   "Termine und Aufgaben koordinieren",
   "Für jede Verwaltungsaufgabe ein anderes Programm",
@@ -448,12 +449,12 @@ const PROBLEME = [
 
 /** Nur Funktionen, die es in der App wirklich gibt */
 const LOESUNG = [
-  "Kundeninformationen zentral in einer Kundenliste",
+  "Businessplan: Clavo macht einen ersten Entwurf aus deinen Angaben",
+  "Preis pro Stunde: ein Richtwert mit zweimal Tippen",
+  "Gewerbeanmeldung: Angaben vorbereitet, anmelden tust du selbst",
   "Anfragen über deinen Anfrage-Link oder QR-Code an einer Stelle",
-  "Aufträge übersichtlich verwalten und „fertig melden“",
   "Termine mit Zusage deines Kunden statt langem Hin und Her",
   "Rechnung als PDF direkt aus dem Auftrag, „Bezahlt“ mit einem Tipp",
-  "Eine Software für die tägliche Verwaltung – im Browser und am Handy",
 ] as const;
 
 function ProblemLoesung() {
@@ -475,7 +476,7 @@ function ProblemLoesung() {
             ))}
           </ul>
           <p className="mt-6 max-w-[560px] font-light text-nacht-leise">
-            Eine Gründungssoftware wie {siteConfig.name} nimmt dir die Gründung selbst nicht ab – Businessplan, Gewerbeanmeldung und Finanzierung bleiben bei dir. Aber sie sorgt dafür, dass dein Betrieb vom ersten Kunden an organisiert ist.
+            {siteConfig.name} führt dich Schritt für Schritt: erst planen, dann vorbereiten, dann loslegen. Entscheiden und anmelden tust du selbst. Manche Tätigkeiten brauchen eine Erlaubnis – im Zweifel hilft dein Gewerbeamt. {siteConfig.name} ersetzt keine Rechts- oder Steuerberatung.
           </p>
         </div>
 
@@ -503,11 +504,11 @@ function ProblemLoesung() {
 /* ---------- 3. Vorteile + „Für wen?“ ---------- */
 
 const VORTEILE = [
-  { titel: "Struktur von Anfang an", text: "Kunden, Termine, Aufträge und Rechnungen haben vom ersten Tag an ihren festen Platz." },
+  { titel: "Struktur von Anfang an", text: "Erst Plan, Preis und Anmeldung vorbereiten, dann Kunden, Aufträge und Rechnungen an einem festen Platz." },
   { titel: "Weniger Programme", text: "Eine Software für die tägliche Verwaltung statt vieler einzelner Lösungen." },
   { titel: "Kunden und Aufträge im Blick", text: "Du siehst, was ansteht, was fertig ist und welche Rechnung noch offen ist." },
   { titel: "Büroarbeit einfacher", text: "Kurze Schritte und große Knöpfe – auch am Handy zwischen zwei Terminen." },
-  { titel: "Mit einer Software wachsen", text: "Ob du allein startest oder später ein Team führst: Deine Abläufe bleiben an einem Ort." },
+  { titel: "Für den Start allein", text: "Du fängst allein an? Clavo zeigt dir jeden Tag den nächsten Schritt." },
   { titel: "Weniger Zeit für Verwaltung", text: "Weniger Suchen und Wechseln zwischen Programmen – mehr Zeit für deine Kunden." },
 ] as const;
 
@@ -516,7 +517,7 @@ const ZIELGRUPPEN = [
   "Alle, die sich selbstständig machen",
   "Neue Dienstleistungsunternehmen",
   "Handwerksgründer",
-  "Betriebe mit wenigen Mitarbeitern",
+  "Alle, die allein anfangen",
 ] as const;
 
 function Vorteile() {

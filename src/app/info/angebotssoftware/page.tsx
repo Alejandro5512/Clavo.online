@@ -73,7 +73,7 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
     ),
   },
   {
-    frage: "Welche Software eignet sich für Handwerksbetriebe mit wenigen Mitarbeitern?",
+    frage: "Welche Software eignet sich für Handwerker, die allein arbeiten?",
     text: "Eine, die am Handy funktioniert und den ganzen Ablauf abdeckt, nicht nur einen Schritt. Clavo ist dafür gemacht: kurze Schritte, große Knöpfe, alles auf Deutsch. Was Clavo für dein Handwerk kann, liest du bei der Handwerkersoftware.",
     antwort: (
       <>
@@ -551,7 +551,7 @@ const ZIELGRUPPEN = [
   "Reinigungsunternehmen",
   "Handwerksbetriebe",
   "Selbstständige",
-  "Betriebe mit wenigen Mitarbeitern",
+  "Alle, die allein arbeiten",
   "Dienstleister",
 ] as const;
 

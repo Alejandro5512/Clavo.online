@@ -401,7 +401,7 @@ function Kurzfassung() {
             Deine GaLaBau-Software für <span className="nacht-gold">alles an einem Ort.</span>
           </h2>
           <p className="nacht-lede mt-[22px]">
-            Für Garten- und Landschaftsbau, Gartenpflege und Pflasterbetriebe – ob du allein arbeitest oder ein Team führst.
+            Für Garten- und Landschaftsbau, Gartenpflege und Pflasterbetriebe – gemacht für alle, die allein arbeiten.
           </p>
         </div>
         <div className="relative isolate" data-rein="1">

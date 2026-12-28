@@ -399,7 +399,7 @@ function Kurzfassung() {
             Deine Reinigungssoftware für <span className="nacht-gold">alles an einem Ort.</span>
           </h2>
           <p className="nacht-lede mt-[22px]">
-            Für Gebäude-, Büro-, Fenster- und Unterhaltsreinigung – ob du allein arbeitest oder ein Team führst. Ein Programm statt vieler einzelner.
+            Für Gebäude-, Büro-, Fenster- und Unterhaltsreinigung – gemacht für alle, die allein arbeiten. Ein Programm statt vieler einzelner.
           </p>
         </div>
         <div className="relative isolate" data-rein="1">

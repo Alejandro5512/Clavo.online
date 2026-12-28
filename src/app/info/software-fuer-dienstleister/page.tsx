@@ -48,11 +48,11 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
     text: "Ein Programm, das die Büroarbeit von Dienstleistern bündelt: Anfragen, Kunden, Termine, Aufträge und Rechnungen. Statt vieler einzelner Programme und Listen hast du alles an einem Ort.",
   },
   {
-    frage: "Ist Clavo für Selbstständige und Betriebe mit wenigen Mitarbeitern geeignet?",
-    text: "Ja – für Selbstständige genauso wie für Betriebe mit Team. Über „Clavo jetzt ausprobieren“ bekommst du einen eigenen Probe-Betrieb mit Beispieldaten, ohne Anmeldung. Nach 24 Stunden wird alles gelöscht.",
+    frage: "Ist Clavo für Selbstständige, die allein arbeiten, geeignet?",
+    text: "Ja – vor allem für Selbstständige, die allein arbeiten. Über „Clavo jetzt ausprobieren“ bekommst du einen eigenen Probe-Betrieb mit Beispieldaten, ohne Anmeldung. Nach 24 Stunden wird alles gelöscht.",
     antwort: (
       <>
-        Ja – für Selbstständige genauso wie für Betriebe mit Team. Über{" "}
+        Ja – vor allem für Selbstständige, die allein arbeiten. Über{" "}
         <a href={AUSPROBIEREN_LINK} className={LINK_HELL}>
           „Clavo jetzt ausprobieren“
         </a>{" "}
@@ -413,7 +413,7 @@ function Kurzfassung() {
             Eine Software für Dienstleister <span className="nacht-gold">statt vieler Programme.</span>
           </h2>
           <p className="nacht-lede mt-[22px]">
-            Für Selbstständige und Betriebe mit Team – ob Reinigung, Garten- und Landschaftsbau, Maler, Elektriker oder mobile Dienstleister.
+            Für Selbstständige, die allein arbeiten – ob Reinigung, Garten- und Landschaftsbau, Maler, Elektriker oder mobile Dienstleister.
           </p>
           <p className="mt-6 max-w-[560px] text-[15px] font-light text-nacht-leise">
             Alles Weitere zeigt dir die{" "}

@@ -430,7 +430,7 @@ const LOESUNG = [
   "Weniger Rückfragen, mehr Zeit für die Arbeit – im Browser und am Handy",
 ] as const;
 
-const ZIELGRUPPEN = ["Handwerk", "Hausmeisterdienste", "Reinigung", "Garten- und Landschaftspflege", "Gründer", "Betriebe mit wenigen Mitarbeitern"] as const;
+const ZIELGRUPPEN = ["Handwerk", "Hausmeisterdienste", "Reinigung", "Garten- und Landschaftspflege", "Gründer", "Selbstständige"] as const;
 
 function ProblemLoesung() {
   return (

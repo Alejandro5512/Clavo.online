@@ -44,7 +44,7 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
     text: "Eine Handwerkersoftware ist ein Programm für die Büroarbeit in deinem Handwerksbetrieb: Anfragen, Kunden, Termine, Aufträge und Rechnungen. Statt Zetteln, Excel-Listen und mehreren Programmen hast du alles an einem Ort.",
   },
   {
-    frage: "Welche Handwerkersoftware eignet sich für Selbstständige und Betriebe mit wenigen Mitarbeitern?",
+    frage: "Welche Handwerkersoftware eignet sich für Selbstständige, die allein arbeiten?",
     text: "Eine, die ohne lange Einarbeitung auskommt und am Handy funktioniert – denn Büroarbeit passiert oft zwischen zwei Einsätzen. Clavo ist dafür gemacht: kurze Schritte, große Knöpfe, alles auf Deutsch.",
   },
   {
@@ -415,7 +415,7 @@ function Kurzfassung() {
           </h2>
           <p className="nacht-lede mt-[22px]">
             {siteConfig.name} ist Software für Handwerker und Dienstleister – für Maler, Elektriker, Garten- und Landschaftsbau, Sanitär und Heizung, Reinigung und viele weitere. Ob du gerade
-            gründest, allein arbeitest oder ein Team führst: Von der Anfrage bis zur Zahlung bleibt alles an einem Ort. Texte an deine Kunden bereitet {siteConfig.name} vor – senden tust du selbst.
+            gründest oder schon länger allein arbeitest: Von der Anfrage bis zur Zahlung bleibt alles an einem Ort. Texte an deine Kunden bereitet {siteConfig.name} vor – senden tust du selbst.
           </p>
         </div>
         <div className="relative isolate" data-rein="1">

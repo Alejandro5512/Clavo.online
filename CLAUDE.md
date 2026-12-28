@@ -47,9 +47,11 @@ und könnte Anmeldungen von Nutzern auslesen. Deshalb:
   Eine PDF-Rechnung ist keine E-Rechnung.
 - **Keine Preise** auf der Website.
 - **Keine erfundenen Kundenstimmen**, Bewertungen, Logos oder Nutzerzahlen.
-- Nie „klein“ in Werbetexten (Zielgruppe: Dienstleister und Handwerk, von Anfängern bis zu größeren Firmen).
+- Nie „klein“ in Werbetexten (Zielgruppe seit 28.12.2026: alle, die ein eigenes Business starten, vor allem allein; Teams erst, wenn die App das kann).
 - Clavo ist **kein Kassensystem** – nie Bargeld-Erfassung bewerben.
 - Clavo sendet nie selbst etwas – Formulierungen wie „schickt automatisch“ vermeiden.
+- **Gründung:** Clavo bereitet vor (Businessplan-Entwurf, Preis pro Stunde, Angaben für die Gewerbeanmeldung) – anmelden tut der Nutzer selbst.
+  Nie versprechen, dass jede Idee sofort erlaubt ist. Kein Online-Shop, keine Hilfe bei der Ideensuche behaupten.
 - Nur Funktionen zeigen, die es in der App wirklich gibt; Unfertiges als „Demnächst verfügbar“.
 - Oberfläche komplett Deutsch.
 

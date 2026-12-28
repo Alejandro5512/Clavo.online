@@ -64,10 +64,10 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
   },
   {
     frage: "Ist Clavo für Handwerker und Dienstleister geeignet?",
-    text: "Ja – von Selbstständigen bis zu Betrieben mit Team, etwa im Garten- und Landschaftsbau, als Maler, Elektriker oder in der Reinigung. Über „Clavo jetzt ausprobieren“ bekommst du einen eigenen Probe-Betrieb mit Beispieldaten, ohne Anmeldung. Nach 24 Stunden wird alles gelöscht.",
+    text: "Ja – vor allem für Selbstständige, die allein arbeiten, etwa im Garten- und Landschaftsbau, als Maler, Elektriker oder in der Reinigung. Über „Clavo jetzt ausprobieren“ bekommst du einen eigenen Probe-Betrieb mit Beispieldaten, ohne Anmeldung. Nach 24 Stunden wird alles gelöscht.",
     antwort: (
       <>
-        Ja – von Selbstständigen bis zu Betrieben mit Team, etwa im Garten- und Landschaftsbau, als Maler, Elektriker oder in der Reinigung. Über{" "}
+        Ja – vor allem für Selbstständige, die allein arbeiten, etwa im Garten- und Landschaftsbau, als Maler, Elektriker oder in der Reinigung. Über{" "}
         <a href={AUSPROBIEREN_LINK} className={LINK_HELL}>
           „Clavo jetzt ausprobieren“
         </a>{" "}
@@ -439,7 +439,7 @@ function Kurzfassung() {
             So hilft dir {siteConfig.name} beim Auftragsmanagement.
           </p>
           <p className="mt-5 max-w-[560px] font-light text-nacht-leise">
-            Eine Auftragsverwaltung für Handwerker und Dienstleister – ob Garten- und Landschaftsbau, Maler, Elektriker oder Reinigung, von Selbstständigen bis zu Betrieben mit Team.
+            Eine Auftragsverwaltung für Handwerker und Dienstleister – ob Garten- und Landschaftsbau, Maler, Elektriker oder Reinigung. Gemacht für alle, die allein arbeiten.
           </p>
           <p className="mt-5 max-w-[560px] font-light text-nacht-leise">
             Alles Weitere zeigt dir die{" "}

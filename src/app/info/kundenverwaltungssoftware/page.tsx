@@ -57,7 +57,7 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
     text: "Eine Kundenverwaltungssoftware ist ein Programm, in dem du die Daten deiner Kunden an einer Stelle pflegst: Name, Telefonnummer, E-Mail und Anschrift. Statt im Notizbuch, in den Handy-Kontakten und in Excel-Listen zu suchen, hast du alles beisammen – und kannst direkt damit weiterarbeiten.",
   },
   {
-    frage: "Welche Kundenverwaltungssoftware eignet sich für Selbstständige und Betriebe mit wenigen Mitarbeitern?",
+    frage: "Welche Kundenverwaltungssoftware eignet sich für Selbstständige, die allein arbeiten?",
     text: "Eine, die du ohne Schulung verstehst und die auch unterwegs am Handy funktioniert. Wichtig ist, dass die Kundenliste mit Anfragen, Terminen und Rechnungen zusammenhängt. Clavo ist so eine Kundenmanagement Software – fürs Handwerk genauso wie für Dienstleister.",
     antwort: (
       <>
@@ -84,10 +84,10 @@ const FRAGEN: { frage: string; text: string; antwort?: ReactNode }[] = [
   },
   {
     frage: "Ist Clavo für Selbstständige geeignet?",
-    text: "Ja. Clavo ist für Selbstständige, Gründer und Betriebe mit wenigen Mitarbeitern gedacht, die ihre Kunden ohne lange Einrichtung im Blick behalten wollen. Ob dir diese Kundenverwaltung für Selbstständige liegt, testest du über „Clavo jetzt ausprobieren“ mit erfundenen Beispielkunden.",
+    text: "Ja. Clavo ist für Selbstständige und Gründer gedacht, die ihre Kunden ohne lange Einrichtung im Blick behalten wollen. Ob dir diese Kundenverwaltung für Selbstständige liegt, testest du über „Clavo jetzt ausprobieren“ mit erfundenen Beispielkunden.",
     antwort: (
       <>
-        Ja. {siteConfig.name} ist für Selbstständige, Gründer und Betriebe mit wenigen Mitarbeitern gedacht, die ihre Kunden ohne lange Einrichtung im Blick behalten wollen. Ob dir diese
+        Ja. {siteConfig.name} ist für Selbstständige und Gründer gedacht, die ihre Kunden ohne lange Einrichtung im Blick behalten wollen. Ob dir diese
         Kundenverwaltung für Selbstständige liegt, testest du über{" "}
         <a href={AUSPROBIEREN_LINK} className={LINK_HELL}>
           „Clavo jetzt ausprobieren“

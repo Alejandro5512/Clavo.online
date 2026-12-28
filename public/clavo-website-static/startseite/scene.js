@@ -41,13 +41,13 @@ const isMobile = () => document.documentElement.clientWidth < 900;
 
 // ---------- note textures
 const NOTE_TYPES = [
-  { label: 'WhatsApp', bar: '#25d366', paper: '#f3f1ec', lines: ['Kinderzimmer?', 'ca. 12 m²', 'wann geht’s?'] },
+  { label: 'WhatsApp', bar: '#25d366', paper: '#f3f1ec', lines: ['Kannst du das', 'auch für mich', 'machen?'] },
   { label: 'Excel', bar: '#1f7a46', paper: '#eef2ee', grid: true },
-  { label: 'Notiz', bar: '#e9c64a', paper: '#f8eeb4', lines: ['Fr. Müller', 'zurückrufen!!', 'Di oder Mi'] },
-  { label: 'E-Mail', bar: '#3b82f6', paper: '#eef2f8', lines: ['Betreff: Angebot', 'Treppenhaus', 'Hausverwaltung'] },
-  { label: 'Word', bar: '#2b5797', paper: '#f2f2f2', lines: ['RECHNUNG', 'Pos. 1 ......', 'Summe ......'] },
-  { label: 'Zettel', bar: '#b08a5a', paper: '#efe5d3', lines: ['Zaun lasieren', 'Gartenstr. 12', '???'] },
-  { label: 'Anruf', bar: '#e25b3d', paper: '#f4ece8', lines: ['0151 …', 'Rückruf', 'vergessen?'] },
+  { label: 'Notiz', bar: '#e9c64a', paper: '#f8eeb4', lines: ['Meine Idee:', 'einfach mal', 'anfangen!!'] },
+  { label: 'E-Mail', bar: '#3b82f6', paper: '#eef2f8', lines: ['Betreff:', 'Was kostet', 'das bei dir?'] },
+  { label: 'Word', bar: '#2b5797', paper: '#f2f2f2', lines: ['PLAN', '1. ......', '2. ......'] },
+  { label: 'Zettel', bar: '#b08a5a', paper: '#efe5d3', lines: ['Name?', 'Preis?', 'anmelden???'] },
+  { label: 'Anruf', bar: '#e25b3d', paper: '#f4ece8', lines: ['Gewerbeamt', 'anrufen', 'morgen?'] },
 ];
 function noteTexture(t) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 320;
@@ -61,7 +61,7 @@ function noteTexture(t) {
     for (let x = 0; x < 256; x += 64) { g.beginPath(); g.moveTo(x, 46); g.lineTo(x, 320); g.stroke(); }
     for (let y = 46; y < 320; y += 34) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); }
     g.font = '500 18px ui-monospace, monospace';
-    ['Kunde', 'Betrag', 'Müller', '312,-', 'Becker', '??', 'Schulz', '618,8'].forEach((s, i) => g.fillText(s, 8 + (i % 2) * 128, 72 + Math.floor(i / 2) * 34));
+    ['Kosten', 'Betrag', 'Flyer', '40,-', 'Material', '??', 'Name', 'offen'].forEach((s, i) => g.fillText(s, 8 + (i % 2) * 128, 72 + Math.floor(i / 2) * 34));
   } else {
     t.lines.forEach((s, i) => g.fillText(s, 20, 100 + i * 52));
     g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 2;
