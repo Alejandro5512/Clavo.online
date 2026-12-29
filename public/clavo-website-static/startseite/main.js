@@ -3,6 +3,12 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // phone menu: close after choosing an entry or pressing Escape
+  const menu = $('#menu');
+  if (menu) {
+    $$('a', menu).forEach(a => a.addEventListener('click', () => menu.removeAttribute('open')));
+    addEventListener('keydown', e => { if (e.key === 'Escape') menu.removeAttribute('open'); });
+  }
   window.CLAVO = { heroP: 0, storyP: 0, active: true };
 
   // ---------- generated content

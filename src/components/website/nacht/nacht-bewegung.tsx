@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -15,6 +16,8 @@ import { useEffect } from "react";
  * Ohne Skript und bei „Bewegung reduzieren“ ist alles sofort sichtbar. Liest und schreibt keine Cookies/Speicher.
  */
 export function NachtBewegung() {
+  // Beim Wechsel über einen Link bleibt der Rahmen stehen – darum für jede Seite neu suchen, was einzublenden ist
+  const pfad = usePathname();
   useEffect(() => {
     const wurzel = document.querySelector<HTMLElement>("[data-nacht]");
     const kopf = document.querySelector<HTMLElement>("[data-nacht-kopf]");
@@ -96,7 +99,7 @@ export function NachtBewegung() {
       window.removeEventListener("scroll", kopfPruefen);
       aufraeumen();
     };
-  }, []);
+  }, [pfad]);
 
   return null;
 }

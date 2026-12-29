@@ -1,6 +1,7 @@
 import { Home } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { MenueHandy, MenueZeile } from "@/components/website/nacht/menue";
 import { ANMELDEN_LINK, AUSPROBIEREN_LINK, AVV_LINK, DATENSCHUTZ_LINK, IMPRESSUM_LINK, NUTZUNGSBEDINGUNGEN_LINK } from "@/config/links";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
@@ -43,13 +44,18 @@ export function NachtKopf() {
         <a href={STARTSEITE} className="inline-flex min-h-11 items-center rounded-lg" aria-label={`${siteConfig.name} – zur Startseite`}>
           <NachtLogo />
         </a>
-        <div className="flex items-center gap-[18px] text-sm">
+        <MenueZeile />
+        <div className="flex items-center gap-2.5 text-sm min-[901px]:gap-[18px]">
           <a href={ANMELDEN_LINK} className="hidden min-h-11 items-center text-nacht-text min-[901px]:inline-flex">
             Anmelden
           </a>
           <a href={AUSPROBIEREN_LINK} className="nacht-knopf nacht-knopf-gold min-h-11! px-[18px]! text-sm!">
-            Jetzt ausprobieren <span aria-hidden className="nacht-pfeil">→</span>
+            <span className="max-[420px]:capitalize">
+              <span className="max-[420px]:hidden">Jetzt </span>ausprobieren
+            </span>{" "}
+            <span aria-hidden className="nacht-pfeil max-[420px]:hidden">→</span>
           </a>
+          <MenueHandy />
         </div>
       </div>
     </header>

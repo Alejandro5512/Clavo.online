@@ -396,3 +396,21 @@ section.block.studio{padding-top:0;padding-bottom:80px}
 .studio-card img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line2)}
 .studio-card figcaption{margin-top:10px;font-size:13px;color:var(--dim)}
 @media(max-width:900px){.studio-card{grid-template-columns:1fr;gap:28px;padding:26px 22px;border-radius:22px}section.block.studio{padding-top:0;padding-bottom:40px}.studio-card .btn{min-height:48px}}
+
+/* menu on phones: <details>, same items as the desktop nav */
+.menu{display:none}
+.m-close{display:none}
+@media(max-width:900px){
+  .nav-cta{gap:10px}
+  .nav-cta .btn{height:44px}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;background:rgba(12,10,8,.6)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary svg{width:20px;height:20px}
+  .menu[open] .m-open{display:none}
+  .menu[open] .m-close{display:inline}
+  .menu nav{position:absolute;left:4vw;right:4vw;top:calc(100% + 4px);padding:12px 24px;border-radius:22px;border:1px solid var(--line2);background:#0b0907;box-shadow:0 30px 60px rgba(0,0,0,.8)}
+  .menu nav a{display:flex;align-items:center;min-height:48px;font-size:17px;border-top:1px solid var(--line)}
+  .menu nav a:first-child{border-top:0}
+}
+@media(max-width:420px){.cta-long,.nav-cta .btn .arr{display:none}.nav-cta .btn span{text-transform:capitalize}}
