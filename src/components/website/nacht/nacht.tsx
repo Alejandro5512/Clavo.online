@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
  */
 
 /** Startseite: immer www.clavo.online – egal, unter welcher Adresse die Infoseite gerade geöffnet ist */
-const STARTSEITE = `${siteConfig.websiteUrl}/`;
+const STARTSEITE = siteConfig.startseite;
 
 /** Seitenbreite wie auf der Startseite: höchstens 1240 px bzw. 92 % */
 export const BREITE = "mx-auto w-[min(1240px,92vw)]";

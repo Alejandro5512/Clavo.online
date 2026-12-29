@@ -430,7 +430,7 @@ function Kurzfassung() {
           <p className="mt-5 max-w-[560px] font-light text-nacht-leise">
             Alles Weitere zeigt dir die{" "}
             {/* Startseite ist ein eigenes Projekt (www.clavo.online): volle Adresse, kein <Link> */}
-            <a href={`${siteConfig.websiteUrl}/`} className={LINK_HELL}>
+            <a href={siteConfig.startseite} className={LINK_HELL}>
               Startseite von {siteConfig.name}
             </a>
             . Mehr zur Büroorganisation insgesamt findest du bei{" "}

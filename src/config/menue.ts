@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 
 /** Hauptmenü der Infoseiten. Oben steht auf jeder Seite dasselbe Menü. Punkte der Startseite haben die volle Adresse. Die Startseite (fertiges HTML) hat dieselben Punkte in public/clavo-website-static/startseite/index.html – dort mit ändern. */
 export const MENUE = [
-  { name: "Startseite", ziel: `${siteConfig.websiteUrl}/` },
+  { name: "Startseite", ziel: siteConfig.startseite },
   { name: "Funktionen", ziel: "/info/funktionen" },
   { name: "So fängst du an", ziel: "/info/anleitungen" },
   { name: "Für wen?", ziel: "/info/fuer-wen" },

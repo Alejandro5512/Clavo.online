@@ -14,6 +14,8 @@ export const siteConfig = {
   /** Adresse der Infoseiten seit 16.12.2026: www.clavo.online leitet /info/… und /clavo-website-static/… hierher weiter
       (Routing-Regel im Vercel-Projekt der Startseite). Für canonical und Vorschauen der Infoseiten. Links in die App nutzen weiter `url`. */
   websiteUrl: "https://www.clavo.online",
+  /** Link zur Startseite. In einer Vercel-Vorschau bleibt man in der Vorschau, sonst immer die volle Adresse. Immer als <a>. */
+  startseite: process.env.NEXT_PUBLIC_VORSCHAU ? "/" : "https://www.clavo.online/",
   /** Öffentliche Kontaktadresse */
   contactEmail: "info@clavo.online",
 } as const;

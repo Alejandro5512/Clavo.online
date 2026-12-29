@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 /** Startseite: immer fest auf www.clavo.online (eigenes Projekt), nicht auf clavo.online */
-const STARTSEITE = `${siteConfig.websiteUrl}/`;
+const STARTSEITE = siteConfig.startseite;
 
 /** Textlinks: Elfenbein mit Messing-Unterstrich (Messing nie als Textfarbe) */
 const LINK_HELL = "text-nacht-text underline decoration-nacht-messing underline-offset-[3px] hover:decoration-nacht-text";

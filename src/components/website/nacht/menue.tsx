@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 
 /** Die Startseite ist fertiges HTML außerhalb von React: dorthin mit normalem <a>, sonst <Link> */
 function Punkt({ href, ...rest }: Omit<ComponentProps<"a">, "href"> & { href: string }) {
-  return href.startsWith("http") ? <a href={href} {...rest} /> : <Link href={href} {...rest} />;
+  return href.startsWith("/info/") ? <Link href={href} {...rest} /> : <a href={href} {...rest} />;
 }
 
 /** Menü der Infoseiten: am Computer eine Zeile, am Handy ein Aufklapp-Menü (<details>, geht auch ohne JavaScript auf). */
