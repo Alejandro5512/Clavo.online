@@ -33,6 +33,8 @@ und könnte Anmeldungen von Nutzern auslesen. Deshalb:
   `/willkommen`, `/beta/…`, `/ausprobieren`, `/impressum`, `/datenschutz`, `/nutzungsbedingungen`, `/avv`,
   `/anfrage/…`, `/einbetten/…`, `/dashboard` und alle anderen App-Seiten, `/api/…`.
 - Neue Seiten nur unter `src/app/info/<name>/page.tsx` (Vorlage: `src/app/info/_vorlage`). Die App braucht dafür keine Änderung.
+- **Clavo Studio** (studio.clavo.online) ist eine eigene Website in einem eigenen Projekt. Hier nur die Unterseite `/info/clavo-studio`,
+  die dorthin führt (verlinkt auf der Startseite und in den Fußzeilen). Beispielbilder dort immer als erfundene Entwürfe kennzeichnen.
 - `assetPrefix` (`/clavo-website-static`, `src/config/site.ts`) nie ändern – die App leitet genau diesen Pfad weiter.
 - Bilder und Videos nach `public/clavo-website-static/…`, ansprechen mit `ASSET_PREFIX`.
 - Links in die App: nur aus `src/config/links.ts`, volle Adresse `https://clavo.online/…`, als `<a>` (nie `<Link>`).

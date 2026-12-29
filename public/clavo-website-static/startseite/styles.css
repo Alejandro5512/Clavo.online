@@ -386,3 +386,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 50px;background:var(--bg)
   .fcard{will-change:transform}
   body::before{display:none}
 }
+
+/* Clavo Studio: one card on the homepage that leads to /info/clavo-studio */
+section.block.studio{padding-top:0;padding-bottom:80px}
+.studio-card{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:50px;border:1px solid var(--line2);border-radius:28px;background:linear-gradient(140deg,rgba(201,164,92,.1),rgba(201,164,92,.02))}
+.studio-card h3{font-size:clamp(28px,3.4vw,46px);line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:18px 0 14px}
+.studio-card p{color:var(--mute);font-weight:300;margin-bottom:28px}
+.studio-card figure{margin:0}
+.studio-card img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line2)}
+.studio-card figcaption{margin-top:10px;font-size:13px;color:var(--dim)}
+@media(max-width:900px){.studio-card{grid-template-columns:1fr;gap:28px;padding:26px 22px;border-radius:22px}section.block.studio{padding-top:0;padding-bottom:40px}.studio-card .btn{min-height:48px}}

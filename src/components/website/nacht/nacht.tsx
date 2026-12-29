@@ -1,4 +1,5 @@
 import { Home } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ANMELDEN_LINK, AUSPROBIEREN_LINK, AVV_LINK, DATENSCHUTZ_LINK, IMPRESSUM_LINK, NUTZUNGSBEDINGUNGEN_LINK } from "@/config/links";
 import { siteConfig } from "@/config/site";
@@ -68,7 +69,12 @@ export function NachtFuss() {
   return (
     <footer className="relative z-[2] border-t border-nacht-linie bg-nacht pt-10 pb-12">
       <div className={cn(BREITE, "flex flex-col gap-y-3 text-sm text-nacht-still sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-5")}>
-        <span>© 2026 {siteConfig.name}</span>
+        <div className="flex items-center gap-x-6">
+          <span>© 2026 {siteConfig.name}</span>
+          <Link href="/info/clavo-studio" className="inline-flex min-h-11 items-center transition-colors hover:text-nacht-text">
+            Clavo Studio
+          </Link>
+        </div>
         {/* Handy: zwei ordentliche Spalten statt eines einzelnen Links in der letzten Zeile */}
         <nav aria-label="Rechtliches" className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap">
           {RECHTLICHES.map((r) => (

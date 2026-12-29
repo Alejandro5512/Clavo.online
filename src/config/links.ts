@@ -16,3 +16,10 @@ export const AVV_LINK = `${APP}/avv`;
 
 /** Beta-Platz per E-Mail anfragen */
 export const BETA_MAIL_LINK = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(`Beta-Platz für ${siteConfig.name}`)}`;
+
+/** Clavo Studio (eigene Website, eigenes Projekt): individuell gestaltete Websites. Immer als <a>. */
+const STUDIO = "https://studio.clavo.online";
+export const STUDIO_LINK = `${STUDIO}/`;
+export const STUDIO_KONTAKT_LINK = `${STUDIO}/kontakt`;
+export const STUDIO_CHECK_LINK = `${STUDIO}/website-check`;
+export const STUDIO_BEISPIELE_LINK = `${STUDIO}/referenzen`;
