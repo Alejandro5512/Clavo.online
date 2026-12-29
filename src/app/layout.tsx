@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: das Intro-Skript setzt vor dem ersten Zeichnen <html data-intro>
-    <html lang="de" className={`${figtree.variable} ${bricolage.variable} h-full`} suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang="de" className={`${figtree.variable} ${bricolage.variable} h-full`} suppressHydrationWarning>
       <body className="min-h-full">{children}</body>
     </html>
   );
