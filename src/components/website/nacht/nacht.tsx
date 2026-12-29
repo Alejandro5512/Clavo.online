@@ -80,6 +80,9 @@ export function NachtFuss() {
           <Link href="/info/clavo-studio" className="inline-flex min-h-11 items-center transition-colors hover:text-nacht-text">
             Clavo Studio
           </Link>
+          <Link href="/info/fragen" className="inline-flex min-h-11 items-center transition-colors hover:text-nacht-text">
+            Fragen
+          </Link>
         </div>
         {/* Handy: zwei ordentliche Spalten statt eines einzelnen Links in der letzten Zeile */}
         <nav aria-label="Rechtliches" className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap">

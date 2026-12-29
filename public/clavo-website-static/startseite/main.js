@@ -26,18 +26,6 @@
     });
     mini.innerHTML = html;
   }
-  const big = $('#bigCal');
-  if (big) {
-    const ev = { 9: ['Website-Termin Café', 1], 11: ['Nachhilfe Mathe', 1], 14: ['Fenster putzen', 1], 16: ['Hecke schneiden', 0], 18: ['Familienfotos', 0] };
-    let html = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<span class="h">${d}</span>`).join('');
-    const days = [30, ...Array.from({ length: 31 }, (_, i) => i + 1), 1, 2, 3];
-    days.forEach((d, i) => {
-      const other = i === 0 || i > 31;
-      const e = !other && ev[d];
-      html += `<span style="${other ? 'opacity:.35' : ''}">${d}${e ? `<em class="${e[1] ? '' : 'w'}">${e[0]}</em>` : ''}</span>`;
-    });
-    big.innerHTML = html;
-  }
   // ---------- "Für wen?": example request forms, sorted by how people work (not by trade).
   // [tab, example, fields] – examples avoid trades that need a licence or a master craftsman's certificate.
   const TRADES = [
@@ -193,47 +181,6 @@
   // reveals
   $$('.rv').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
 
-  // feature card stacking
-  const cards = $$('.fcard');
-  const mobStack = document.documentElement.clientWidth <= 900;
-  cards.forEach((c, i) => {
-    if (i === cards.length - 1) return;
-    const st = { trigger: cards[i + 1], start: mobStack ? 'top 60%' : 'top 85%', end: mobStack ? 'top 76px' : 'top 110px', scrub: true };
-    if (mobStack) {
-      // phone: card stays opaque (nothing shows through), only its content dims and it shrinks back
-      gsap.to(c, { scale: 0.9, ease: 'none', scrollTrigger: st });
-      gsap.to(c.children, { opacity: 0.25, ease: 'none', scrollTrigger: { ...st } });
-    } else gsap.to(c, { scale: 0.92, opacity: 0.35, filter: 'blur(2px)', ease: 'none', scrollTrigger: st });
-  });
-  cards.forEach(c => {
-    const icon = $('.fcard-icon', c);
-    gsap.fromTo(icon, { scale: 0.75, rotate: -6 }, { scale: 1.08, rotate: 4, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
-    const ui = $('.ui', c);
-    gsap.from(ui, { y: 80, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 70%' } });
-    $$('.bars b', c).forEach((b, i) => gsap.from(b, { scaleX: 0, duration: 1.4, delay: 0.3 + i * 0.12, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 60%' } }));
-  });
-  // mobile: swipe deck with dots; the card in view straightens its UI (touch stand-in for hover)
-  const deck = $('.features');
-  if (deck && false) {
-    const dots = document.createElement('div'); dots.className = 'swipe-dots';
-    dots.innerHTML = cards.map(() => '<i></i>').join(''); deck.after(dots);
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      e.target.classList.toggle('live', e.isIntersecting);
-      if (e.isIntersecting) $$('i', dots).forEach((d, i) => d.classList.toggle('on', cards[i] === e.target));
-    }), { root: document.documentElement.clientWidth <= 900 ? deck : null, threshold: 0.6 });
-    cards.forEach(c => io.observe(c));
-    $$('i', dots).forEach((d, i) => d.addEventListener('click', () => cards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })));
-  }
-  // touch stand-in for hover: the card on screen straightens its UI
-  const liveIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { threshold: 0.55 });
-  cards.forEach(c => liveIO.observe(c));
-  // counter
-  $$('.count').forEach(el => {
-    const o = { v: 0 }, to = +el.dataset.to;
-    gsap.to(o, { v: to, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' },
-      onUpdate: () => (el.textContent = o.v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €') });
-  });
-
   // flow timeline: line draws while the section passes through the viewport – no pinning
   const flowSteps = $$('.flow-step');
   const vertical = () => document.documentElement.clientWidth <= 900;
@@ -246,27 +193,6 @@
       flowSteps.forEach((el, i) => el.classList.toggle('on', p >= i / (flowSteps.length - 1) - 0.02));
     }
   });
-
-  // devices parallax (mouse) + scroll tilt
-  const dev = $('#devices');
-  if (dev && document.documentElement.clientWidth <= 900) {
-    // mobile: the full desktop view, scaled to fit, with the phone sliding in front of it
-    const items = $$('[data-depth]', dev);
-    const fit = () => { const w = dev.clientWidth; items[0].style.transform = ''; items[0].style.zoom = Math.min(1, w / 820); };
-    fit(); let fw = dev.clientWidth; addEventListener('resize', () => { if (dev.clientWidth !== fw) { fw = dev.clientWidth; fit(); } });
-    gsap.from(items[0], { rotateX: 20, y: 60, opacity: 0, transformPerspective: 1200, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: dev, start: 'top 85%' } });
-    gsap.fromTo(items[1], { y: 140, x: 0, rotate: 8, opacity: 0 }, { y: 0, x: 0, rotate: -2, opacity: 1, duration: 1.5, delay: 0.25, ease: 'expo.out', scrollTrigger: { trigger: dev, start: 'top 70%' } });
-  }
-  if (dev && document.documentElement.clientWidth > 900) {
-    const items = $$('[data-depth]', dev);
-    gsap.from(items[0], { rotateX: 24, y: 120, opacity: 0, ease: 'none', scrollTrigger: { trigger: dev, start: 'top bottom', end: 'top 30%', scrub: true } });
-    gsap.from(items[1], { rotateY: -30, x: 160, y: 200, opacity: 0, ease: 'none', scrollTrigger: { trigger: dev, start: 'top 90%', end: 'top 20%', scrub: true } });
-    dev.addEventListener('mousemove', e => {
-      const r = dev.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      items.forEach(it => { const d = +it.dataset.depth; gsap.to(it, { x: x * d, y: y * d, rotateY: x * d * 0.35, rotateX: -y * d * 0.25, duration: 1, ease: 'power3.out', overwrite: 'auto' }); });
-    });
-  }
 
   // final image
   gsap.fromTo('#finalImg', { scale: 1.25, rotate: -6 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom bottom', scrub: true } });
