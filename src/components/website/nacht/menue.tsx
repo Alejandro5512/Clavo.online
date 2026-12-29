@@ -2,28 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { type ComponentProps, useRef } from "react";
 import { MENUE } from "@/config/menue";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
+
+/** Die Startseite ist fertiges HTML außerhalb von React: dorthin mit normalem <a>, sonst <Link> */
+function Punkt({ href, ...rest }: Omit<ComponentProps<"a">, "href"> & { href: string }) {
+  return href.startsWith("http") ? <a href={href} {...rest} /> : <Link href={href} {...rest} />;
+}
 
 /** Menü der Infoseiten: am Computer eine Zeile, am Handy ein Aufklapp-Menü (<details>, geht auch ohne JavaScript auf). */
 export function MenueZeile() {
   const pfad = usePathname();
   return (
-    <nav aria-label="Hauptmenü" className="hidden gap-[30px] text-sm min-[901px]:flex">
-      <a href={`${siteConfig.websiteUrl}/`} className="inline-flex min-h-11 items-center text-nacht-leise transition-colors hover:text-nacht-text">
-        Startseite
-      </a>
+    <nav aria-label="Hauptmenü" className="hidden gap-5 text-sm min-[901px]:flex min-[1101px]:gap-[30px]">
       {MENUE.map((m) => (
-        <Link
+        <Punkt
           key={m.ziel}
           href={m.ziel}
           aria-current={pfad === m.ziel ? "page" : undefined}
           className={cn("inline-flex min-h-11 items-center transition-colors hover:text-nacht-text", pfad === m.ziel ? "text-nacht-text" : "text-nacht-leise")}
         >
           {m.name}
-        </Link>
+        </Punkt>
       ))}
     </nav>
   );
@@ -42,13 +43,10 @@ export function MenueHandy() {
         </svg>
       </summary>
       <nav aria-label="Hauptmenü" className="absolute inset-x-[4vw] top-full mt-1 rounded-[22px] border border-nacht-linie-stark bg-[#0b0907] px-6 py-3 shadow-[0_30px_60px_rgb(0_0_0/0.8)]">
-        <a href={`${siteConfig.websiteUrl}/`} className={punkt}>
-          Startseite
-        </a>
         {MENUE.map((m) => (
-          <Link key={m.ziel} href={m.ziel} onClick={zu} className={punkt}>
+          <Punkt key={m.ziel} href={m.ziel} onClick={zu} className={punkt}>
             {m.name}
-          </Link>
+          </Punkt>
         ))}
       </nav>
     </details>

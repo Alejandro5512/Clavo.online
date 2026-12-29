@@ -46,9 +46,6 @@ export function NachtKopf() {
         </a>
         <MenueZeile />
         <div className="flex items-center gap-2.5 text-sm min-[901px]:gap-[18px]">
-          <a href={ANMELDEN_LINK} className="hidden min-h-11 items-center text-nacht-text min-[901px]:inline-flex">
-            Anmelden
-          </a>
           <a href={AUSPROBIEREN_LINK} className="nacht-knopf nacht-knopf-gold min-h-11! px-[18px]! text-sm!">
             <span className="max-[420px]:capitalize">
               <span className="max-[420px]:hidden">Jetzt </span>ausprobieren
@@ -83,6 +80,9 @@ export function NachtFuss() {
           <Link href="/info/fragen" className="inline-flex min-h-11 items-center transition-colors hover:text-nacht-text">
             Fragen
           </Link>
+          <a href={ANMELDEN_LINK} className="inline-flex min-h-11 items-center transition-colors hover:text-nacht-text">
+            Anmelden
+          </a>
         </div>
         {/* Handy: zwei ordentliche Spalten statt eines einzelnen Links in der letzten Zeile */}
         <nav aria-label="Rechtliches" className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap">
