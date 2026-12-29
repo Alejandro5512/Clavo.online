@@ -12,6 +12,9 @@ export function MenueZeile() {
   const pfad = usePathname();
   return (
     <nav aria-label="Hauptmenü" className="hidden gap-[30px] text-sm min-[901px]:flex">
+      <a href={`${siteConfig.websiteUrl}/`} className="inline-flex min-h-11 items-center text-nacht-leise transition-colors hover:text-nacht-text">
+        Startseite
+      </a>
       {MENUE.map((m) => (
         <Link
           key={m.ziel}
