@@ -5,7 +5,7 @@ export const MENUE = [
   { name: "Startseite", ziel: `${siteConfig.websiteUrl}/` },
   { name: "Funktionen", ziel: "/info/funktionen" },
   { name: "So fängst du an", ziel: "/info/anleitungen" },
-  { name: "Für wen?", ziel: `${siteConfig.websiteUrl}/#fuer-wen` },
+  { name: "Für wen?", ziel: "/info/fuer-wen" },
   { name: "Clavo Studio", ziel: "/info/clavo-studio" },
   { name: "FAQ", ziel: "/info/fragen" },
 ] as const;
